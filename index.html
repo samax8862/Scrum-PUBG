@@ -3,52 +3,441 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>PUBG Scrims PRO V4</title>
+<title>PUBG Scrims PRO V5</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#090d16;color:#f1f5f9;font:15px system-ui,sans-serif;color-scheme:dark}main{max-width:850px;margin:auto;padding:18px 12px 45px}header,section{background:linear-gradient(140deg,#192439,#101725);border:1px solid #29364a;border-radius:16px;padding:15px;margin-bottom:12px}header{display:flex;justify-content:space-between;align-items:center}h1{font-size:23px;color:#ffc34b;margin:4px 0}h2{font-size:17px;margin:0 0 12px}small,label,th{color:#aab8ce}label{display:block;font-size:13px}input,select,button{font:inherit;color:inherit;border:1px solid #334158;border-radius:9px;padding:10px;background:#0b1321;min-width:0}input,select{width:100%;margin-top:5px}button{cursor:pointer;font-weight:700}button:disabled{opacity:.5}button.gold{background:#ffc34b;color:#111;border-color:#ffc34b}button.red{color:#ff9c9c} .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.full{grid-column:1/-1}.buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.buttons button{flex:1}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0}.stats div{background:#0b1321;padding:10px 3px;text-align:center;border-radius:9px}.stats b{display:block;color:#ffc34b;font-size:22px}#board{background:#121d2d;padding:12px;border-radius:10px}#board h2{color:#ffc34b;overflow-wrap:anywhere}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:start;padding:9px 4px;border-bottom:1px solid #29364a}td{overflow-wrap:anywhere}td:last-child{font-weight:bold;color:#ffc34b}.team{display:flex;align-items:center;gap:5px}.team img{width:26px;height:26px;object-fit:contain;border-radius:5px}.rank{display:inline-block;padding:4px 7px;background:#29364a;border-radius:6px}.r1{background:#ffc34b;color:#111}.r2{background:#cbd5e1;color:#111}.r3{background:#a86432;color:#fff}.item{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid #29364a}.item button{padding:6px;font-size:12px}.item small{display:block}.item>div:first-child{min-width:0;overflow-wrap:anywhere}.points{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}summary{cursor:pointer;font-weight:bold}#msg{color:#ffc34b;min-height:20px;margin:8px 0}footer{text-align:center;font-size:11px;color:#aab8ce;margin-top:10px}[hidden]{display:none!important}@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.points{grid-template-columns:repeat(8,1fr)}}
+*{box-sizing:border-box}
+body{margin:0;background:#090d16;color:#f1f5f9;font:15px system-ui,sans-serif;color-scheme:dark}
+main{max-width:850px;margin:auto;padding:18px 12px 45px}
+header,section{background:linear-gradient(140deg,#192439,#101725);border:1px solid #29364a;border-radius:16px;padding:15px;margin-bottom:12px}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:23px;color:#ffc34b;margin:4px 0}
+h2{font-size:17px;margin:0 0 12px}
+small,label,th{color:#aab8ce}
+label{display:block;font-size:13px}
+input,select,button{font:inherit;color:inherit;border:1px solid #334158;border-radius:9px;padding:10px;background:#0b1321;min-width:0}
+input,select{width:100%;margin-top:5px}
+button{cursor:pointer;font-weight:700}
+button:disabled{opacity:.5}
+button.gold{background:#ffc34b;color:#111;border-color:#ffc34b}
+button.red{color:#ff9c9c}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.full{grid-column:1/-1}
+.buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.buttons button{flex:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0}
+.stats div{background:#0b1321;padding:10px 3px;text-align:center;border-radius:9px}
+.stats b{display:block;color:#ffc34b;font-size:22px}
+#board{background:#121d2d;padding:12px;border-radius:10px}
+#board h2{color:#ffc34b;overflow-wrap:anywhere}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{text-align:start;padding:9px 4px;border-bottom:1px solid #29364a}
+td{overflow-wrap:anywhere}
+td:last-child{font-weight:bold;color:#ffc34b}
+.team{display:flex;align-items:center;gap:5px}
+.team img{width:26px;height:26px;object-fit:contain;border-radius:5px}
+.rank{display:inline-block;padding:4px 7px;background:#29364a;border-radius:6px}
+.r1{background:#ffc34b;color:#111}
+.r2{background:#cbd5e1;color:#111}
+.r3{background:#a86432;color:#fff}
+.item{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid #29364a}
+.item button{padding:6px;font-size:12px}
+.item small{display:block}
+.item>div:first-child{min-width:0;overflow-wrap:anywhere}
+.points{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+summary{cursor:pointer;font-weight:bold}
+#msg{color:#ffc34b;min-height:20px;margin:8px 0}
+footer{text-align:center;font-size:11px;color:#aab8ce;margin-top:10px}
+[hidden]{display:none!important}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.points{grid-template-columns:repeat(8,1fr)}}
+:root{--accent:#ffc34b;--surface:#131e30;--page:#090d16;--line:#29364a}
+body{background:var(--page)}
+body[data-theme="ice"]{--accent:#67e8f9;--surface:#10263a;--page:#071625;--line:#25455a}
+body[data-theme="violet"]{--accent:#c4b5fd;--surface:#251d3c;--page:#100c20;--line:#40335c}
+header,section{background:var(--surface);border-color:var(--line)}
+h1,#board h2,.stats b,td:last-child,#msg{color:var(--accent)}
+button.gold,.r1{background:var(--accent);border-color:var(--accent);color:#101522}
+.hero{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px;border-radius:10px;background:#0b1321;margin:10px 0}
+.hero strong{color:var(--accent);display:block;overflow-wrap:anywhere}
+.hero small{display:block;margin-top:3px}
+.chart-row{display:grid;grid-template-columns:minmax(65px,1fr) 2fr 45px;align-items:center;gap:8px;margin:9px 0}
+.chart-row span{overflow-wrap:anywhere;font-size:12px}
+.track{height:10px;background:#29364a;border-radius:20px;overflow:hidden}
+.fill{height:100%;background:var(--accent);border-radius:20px}
+#board{background:var(--surface)}
+#board table{min-width:420px}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.nav a{color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px;text-decoration:none;font-size:12px;flex:1;text-align:center}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media print{body{background:white;color:#111}
+body main> :not(#resultsPanel){display:none!important}
+#resultsPanel{border:0;background:white;padding:0}
+#resultsPanel> :not(#board){display:none!important}
+#board{background:white;color:#111}
+#board h2,td:last-child,.stats b{color:#111}
+.stats div,.hero{background:#eee;color:#111}
+.scroll{overflow:visible}
+footer,small,th{color:#333}}
 </style>
 </head>
-<body><main>
-<header><div><small>ESPORTS / SCRIMS V4</small><h1 data-t="title"></h1><small data-t="subtitle"></small></div><button id="lang">EN</button></header>
-<section><h2 data-t="events"></h2><div class="grid"><label><span data-t="choose"></span><select id="events"></select></label><label><span data-t="name"></span><input id="name" maxlength="70"></label></div><div class="buttons"><button id="new" data-t="new"></button><button id="delEvent" class="red" data-t="delete"></button></div></section>
-<section><h2 data-t="result"></h2><form id="form" class="grid"><label><span data-t="team"></span><input id="team" list="teams" required maxlength="45"><datalist id="teams"></datalist></label><label><span data-t="round"></span><input id="round" type="number" min="1" max="100" value="1" required></label><label><span data-t="rank"></span><input id="rank" type="number" min="1" max="25" required></label><label><span data-t="kills"></span><input id="kills" type="number" min="0" max="99" value="0" required></label><label class="full"><span data-t="logo"></span><input id="logo" type="file" accept="image/png,image/jpeg,image/webp"></label><button class="gold full" id="add" type="submit" data-t="add"></button><button id="cancel" class="full" type="button" hidden data-t="cancel"></button></form><div id="msg" role="status"></div></section>
-<section><details><summary data-t="scoring"></summary><div id="points" class="points"></div><label><span data-t="perKill"></span><input id="perKill" type="number" min="0" max="100"></label><div class="buttons"><button id="savePoints" class="gold" data-t="save"></button><button id="resetPoints" data-t="reset"></button></div></details></section>
-<section><div class="grid"><label><span data-t="filter"></span><select id="filter"></select></label><label><span data-t="search"></span><input id="search" type="search"></label></div><div id="board"><h2 id="boardTitle"></h2><div class="stats"><div><b id="countTeams">0</b><small data-t="teams"></small></div><div><b id="countRounds">0</b><small data-t="rounds"></small></div><div><b id="countKills">0</b><small data-t="kills"></small></div></div><div class="scroll" id="table"></div><footer>PUBG SCRIMS PRO • STANDINGS</footer></div><div class="buttons"><button id="image" class="gold" data-t="image"></button><button id="copy" data-t="copy"></button><button id="csv" data-t="csv"></button></div></section>
-<section><h2 data-t="history"></h2><div id="history"></div><div class="buttons"><button id="clear" class="red" data-t="clear"></button></div></section>
-<section><h2 data-t="backup"></h2><div class="buttons"><button id="backup" data-t="export"></button><button id="restore" data-t="import"></button><input id="file" type="file" accept=".json,application/json" hidden></div></section>
+<body>
+<main>
+<header>
+<div><small>ESPORTS / SCRIMS V5</small>
+<h1 data-t="title"></h1><small data-t="subtitle"></small></div>
+<button id="lang">EN</button>
+</header>
+<nav class="nav"><a href="#eventPanel" data-t="events"></a><a href="#entryPanel" data-t="result"></a><a href="#resultsPanel" data-t="leaderboard"></a><a href="#analytics" data-t="analytics"></a>
+</nav>
+<section>
+<h2 data-t="appearance"></h2>
+<div class="grid">
+<label><span data-t="theme"></span><select id="theme"><option value="gold" data-t="gold"></option><option value="ice" data-t="ice"></option><option value="violet" data-t="violet"></option></select></label>
+<label><span data-t="tie"></span><select id="tie"><option value="kills" data-t="tieKills"></option><option value="wins" data-t="tieWins"></option><option value="placement" data-t="tiePlace"></option></select></label></div>
+</section>
+<section id="eventPanel">
+<h2 data-t="events"></h2>
+<div class="grid">
+<label><span data-t="choose"></span><select id="events"></select></label>
+<label><span data-t="name"></span><input id="name" maxlength="70"></label></div>
+<div class="buttons">
+<button id="new" data-t="new"></button>
+<button id="delEvent" class="red" data-t="delete"></button></div>
+</section>
+<section id="entryPanel">
+<h2 data-t="result"></h2>
+<form id="form" class="grid">
+<label><span data-t="team"></span><input id="team" list="teams" required maxlength="45"><datalist id="teams"></datalist></label>
+<label><span data-t="round"></span><input id="round" type="number" min="1" max="100" value="1" required></label>
+<label><span data-t="rank"></span><input id="rank" type="number" min="1" max="25" required></label>
+<label><span data-t="kills"></span><input id="kills" type="number" min="0" max="99" value="0" required></label>
+<label class="full"><span data-t="logo"></span><input id="logo" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<button class="gold full" id="add" type="submit" data-t="add"></button>
+<button id="cancel" class="full" type="button" hidden data-t="cancel"></button>
+</form>
+<div class="buttons">
+<button id="nextRound" data-t="nextRound"></button>
+<button id="undo" data-t="undo" disabled></button></div>
+<div id="msg" role="status"></div>
+</section>
+<section>
+<details><summary data-t="scoring"></summary>
+<div id="points" class="points"></div>
+<label><span data-t="perKill"></span><input id="perKill" type="number" min="0" max="100"></label>
+<div class="buttons">
+<button id="savePoints" class="gold" data-t="save"></button>
+<button id="resetPoints" data-t="reset"></button></div>
+</details>
+</section>
+<section id="resultsPanel">
+<div class="grid">
+<label><span data-t="filter"></span><select id="filter"></select></label>
+<label><span data-t="search"></span><input id="search" type="search"></label></div>
+<div id="board">
+<h2 id="boardTitle"></h2>
+<div class="stats">
+<div><b id="countTeams">0</b><small data-t="teams"></small></div>
+<div><b id="countRounds">0</b><small data-t="rounds"></small></div>
+<div><b id="countKills">0</b><small data-t="kills"></small></div></div>
+<div class="hero">
+<div><small data-t="leader"></small><strong id="leader">—</strong></div>
+<div><small data-t="topKills"></small><strong id="topKills">—</strong></div></div>
+<div class="scroll" id="table"></div>
+<footer>PUBG SCRIMS PRO • STANDINGS</footer></div>
+<div class="buttons">
+<button id="image" class="gold" data-t="image"></button>
+<button id="copy" data-t="copy"></button>
+<button id="csv" data-t="csv"></button>
+<button id="print" data-t="print"></button></div>
+</section>
+<section id="analytics">
+<h2 data-t="analytics"></h2><small data-t="chartHint"></small>
+<div id="chart"></div>
+<div class="hero">
+<div><small data-t="avg"></small><strong id="average">0</strong></div>
+<div><small data-t="entries"></small><strong id="entryCount">0</strong></div></div>
+</section>
+<section>
+<h2 data-t="history"></h2>
+<div id="history"></div>
+<div class="buttons">
+<button id="clear" class="red" data-t="clear"></button></div>
+</section>
+<section>
+<h2 data-t="backup"></h2>
+<div class="buttons">
+<button id="backup" data-t="export"></button>
+<button id="restore" data-t="import"></button><input id="file" type="file" accept=".json,application/json" hidden></div>
+</section>
 <footer>Community tool • Not affiliated with PUBG MOBILE</footer>
 </main><script>
 'use strict';
-const $=id=>document.getElementById(id), tg=window.Telegram?.WebApp;
-try{tg?.ready();tg?.expand()}catch(e){}
-const ar={title:'حاسبة السكرمات PRO',subtitle:'إدارة البطولات والرومات',events:'البطولات',choose:'اختيار البطولة',name:'اسم البطولة',new:'بطولة جديدة',delete:'حذف البطولة',result:'إدخال النتيجة',team:'اسم الفريق',round:'رقم الروم',rank:'المركز',kills:'القتلات',logo:'شعار الفريق (اختياري)',add:'إضافة النتيجة',edit:'تعديل',remove:'حذف',cancel:'إلغاء التعديل',scoring:'نظام النقاط المخصص',perKill:'نقاط القتلة',save:'حفظ',reset:'الافتراضي',filter:'عرض الرومات',search:'بحث عن فريق',all:'جميع الرومات',teams:'الفرق',rounds:'الرومات',placement:'نقاط المركز',kp:'نقاط القتلات',total:'المجموع',wins:'الفوز',image:'حفظ صورة',copy:'نسخ النتائج',csv:'ملف CSV',history:'سجل النتائج',clear:'مسح النتائج',backup:'النسخ الاحتياطي',export:'تصدير البيانات',import:'استيراد البيانات',empty:'لا توجد نتائج',ok:'تم الحفظ',error:'تعذرت العملية',confirm:'هل أنت متأكد؟',duplicate:'توجد نتيجة لهذا الفريق في الروم. استبدالها؟',default:'نتائج السكرم',copied:'تم النسخ',loading:'جاري إنشاء الصورة',bad:'تحقق من البيانات',storage:'تعذر الحفظ على الجهاز',restore:'استبدال البيانات الحالية بالنسخة الاحتياطية؟'};
-const en={title:'Scrims Calculator PRO',subtitle:'Tournament and match management',events:'Tournaments',choose:'Select tournament',name:'Tournament name',new:'New tournament',delete:'Delete tournament',result:'Enter result',team:'Team name',round:'Match number',rank:'Placement',kills:'Kills',logo:'Team logo (optional)',add:'Add result',edit:'Edit',remove:'Delete',cancel:'Cancel edit',scoring:'Custom scoring',perKill:'Points per kill',save:'Save',reset:'Default',filter:'Matches',search:'Search team',all:'All matches',teams:'Teams',rounds:'Matches',placement:'Placement pts',kp:'Kill pts',total:'Total',wins:'Wins',image:'Save image',copy:'Copy results',csv:'CSV file',history:'Match history',clear:'Clear results',backup:'Backup',export:'Export data',import:'Import data',empty:'No results',ok:'Saved',error:'Action failed',confirm:'Are you sure?',duplicate:'Result already exists for this match. Replace it?',default:'Scrim results',copied:'Copied',loading:'Creating image',bad:'Check your data',storage:'Local storage failed',restore:'Replace current data with backup?'};
-const T=k=>(state.lang==='en'?en:ar)[k], key=s=>s.trim().toLowerCase(), uid=()=>crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2), pts=()=>Array.from({length:25},(_,i)=>[10,6,5,4,3,2,1,1][i]||0);
-const fresh=name=>({id:uid(),name,points:pts(),perKill:1,results:[],logos:{}}), valid=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b;
-function normalize(s){if(!s||!Array.isArray(s.events)||!s.events.length)throw Error('data');const events=s.events.map(e=>{if(typeof e.name!=='string'||!Array.isArray(e.results)||!Array.isArray(e.points)||e.points.length!==25||!e.points.every(x=>valid(x,0,1000))||!valid(e.perKill,0,100))throw Error('data');const n=fresh(e.name.slice(0,70));n.id=typeof e.id==='string'?e.id:uid();n.points=e.points;n.perKill=e.perKill;const seen=new Set();for(const r of e.results){if(typeof r.name!=='string'||!r.name.trim()||!valid(r.round,1,100)||!valid(r.rank,1,25)||!valid(r.kills,0,99))throw Error('data');const k=JSON.stringify([key(r.name),r.round]);if(seen.has(k))throw Error('duplicate');seen.add(k);n.results.push({id:uid(),name:r.name.slice(0,45),round:r.round,rank:r.rank,kills:r.kills})}n.logos=Object.create(null);for(const [k,v] of Object.entries(e.logos||{})){if(typeof v==='string'&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v)&&v.length<200000)n.logos[k]=v}return n});return {lang:s.lang==='en'?'en':'ar',active:events.some(e=>e.id===s.active)?s.active:events[0].id,events}}
-function load(){for(const k of ['scrims_pro_v4','scrims_pro_v3']){try{const s=localStorage.getItem(k);if(s)return normalize(JSON.parse(s))}catch(e){}}const e=fresh(ar.default);return {lang:'ar',active:e.id,events:[e]}}
-let state=load(), editing=null, filter='all';const current=()=>state.events.find(e=>e.id===state.active)||state.events[0];
-const msg=k=>$('msg').textContent=T(k)||k;
-function save(){try{localStorage.setItem('scrims_pro_v4',JSON.stringify(state));return true}catch(e){msg('storage');return false}}
-function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
-function opt(v,t){const n=el('option',t);n.value=v;return n}
-function scores(rows){const e=current(),m=new Map();for(const r of rows){const k=key(r.name);if(!m.has(k))m.set(k,{k,name:r.name,p:0,kills:0,kp:0,wins:0,total:0});const x=m.get(k);x.p+=e.points[r.rank-1];x.kills+=r.kills;x.kp+=r.kills*e.perKill;x.wins+=Number(r.rank===1);x.total=x.p+x.kp}return [...m.values()].sort((a,b)=>b.total-a.total||b.kills-a.kills||b.p-a.p||a.name.localeCompare(b.name))}
-function rows(){return current().results.filter(r=>filter==='all'||String(r.round)===filter)}
-function standings(){return scores(rows()).map((x,i)=>({...x,pos:i+1})).filter(x=>x.k.includes(key($('search').value)))}
-function resetForm(){editing=null;$('team').value='';$('rank').value='';$('kills').value=0;$('logo').value='';$('cancel').hidden=true;$('add').textContent=T('add')}
-function render(){document.documentElement.lang=state.lang;document.documentElement.dir=state.lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(n=>n.textContent=T(n.dataset.t));$('lang').textContent=state.lang==='ar'?'EN':'عربي';$('add').textContent=T(editing?'save':'add');const e=current();$('events').replaceChildren(...state.events.map(x=>opt(x.id,x.name)));$('events').value=e.id;$('name').value=e.name;$('points').replaceChildren(...e.points.map((p,i)=>{const l=el('label',`${T('rank')} ${i+1}`),n=el('input');n.type='number';n.min=0;n.max=1000;n.value=p;l.append(n);return l}));$('perKill').value=e.perKill;renderBoard()}
-function renderBoard(){const e=current(),rounds=[...new Set(e.results.map(r=>r.round))].sort((a,b)=>a-b);if(filter!=='all'&&!rounds.includes(+filter))filter='all';$('filter').replaceChildren(opt('all',T('all')),...rounds.map(n=>opt(n,n)));$('filter').value=filter;const rr=rows(),list=standings();$('boardTitle').textContent=e.name+(filter==='all'?'':' • '+T('round')+' '+filter);$('countTeams').textContent=scores(rr).length;$('countRounds').textContent=new Set(rr.map(r=>r.round)).size;$('countKills').textContent=rr.reduce((a,r)=>a+r.kills,0);$('teams').replaceChildren(...scores(e.results).map(x=>opt(x.name,x.name)));const area=$('table');area.replaceChildren();if(!list.length)area.append(el('p',T('empty')));else{const tb=el('table'),head=tb.createTHead().insertRow();['#',T('team'),T('wins'),T('placement'),T('kills'),T('kp'),T('total')].forEach(t=>head.append(el('th',t)));const body=tb.createTBody();for(const x of list){const r=body.insertRow();r.insertCell().append(el('span',x.pos,'rank r'+x.pos));const w=el('div',undefined,'team');const logo=e.logos[x.k];if(typeof logo==='string'){const im=el('img');im.src=logo;im.alt='';w.append(im)}w.append(el('strong',x.name));r.insertCell().append(w);for(const v of [x.wins,x.p,x.kills,x.kp,x.total])r.insertCell().textContent=v}area.append(tb)}for(const k of ['image','copy','csv'])$(k).disabled=!list.length;const h=$('history');h.replaceChildren();const history=[...rr].filter(r=>key(r.name).includes(key($('search').value))).sort((a,b)=>b.round-a.round||a.rank-b.rank);if(!history.length)h.append(el('p',T('empty')));for(const r of history){const item=el('div',undefined,'item'),info=el('div'),actions=el('div');info.append(el('strong',r.name),el('small',`${T('round')} ${r.round} | #${r.rank} | ${T('kills')}: ${r.kills}`));const b=el('button',T('edit')),d=el('button',T('remove'),'red');b.onclick=()=>{editing=r.id;$('team').value=r.name;$('round').value=r.round;$('rank').value=r.rank;$('kills').value=r.kills;$('logo').value='';$('cancel').hidden=false;$('add').textContent=T('save');$('form').scrollIntoView({behavior:'smooth'})};d.onclick=()=>{if(confirm(T('confirm'))){e.results=e.results.filter(x=>x.id!==r.id);if(editing===r.id)resetForm();save();renderBoard()}};actions.append(b,d);item.append(info,actions);h.append(item)}}
-async function readLogo(file){if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>8000000)throw Error('file');const url=URL.createObjectURL(file);try{const im=new Image();im.src=url;await im.decode();const c=document.createElement('canvas');c.width=c.height=96;const s=Math.min(96/im.width,96/im.height);c.getContext('2d').drawImage(im,(96-im.width*s)/2,(96-im.height*s)/2,im.width*s,im.height*s);return c.toDataURL('image/png')}finally{URL.revokeObjectURL(url)}}
-$('form').onsubmit=async ev=>{ev.preventDefault();const e=current(),id=editing,name=$('team').value.trim(),round=+$('round').value,rank=+$('rank').value,kills=+$('kills').value;if(!name||!valid(round,1,100)||!valid(rank,1,25)||!valid(kills,0,99))return msg('bad');const dup=e.results.find(r=>r.id!==id&&r.round===round&&key(r.name)===key(name));if(dup&&!confirm(T('duplicate')))return;$('add').disabled=true;try{const f=$('logo').files[0],logo=f?await readLogo(f):null;if(e!==current()||id!==editing)return;if(logo)Object.defineProperty(e.logos,key(name),{value:logo,writable:true,enumerable:true,configurable:true});e.results=e.results.filter(r=>r.id!==id&&r.id!==dup?.id);e.results.push({id:id||dup?.id||uid(),name,round,rank,kills});resetForm();if(save())msg('ok');renderBoard();try{tg?.HapticFeedback?.impactOccurred('light')}catch(e){}}catch(e){msg('error')}finally{$('add').disabled=false}};
-$('cancel').onclick=resetForm;$('lang').onclick=()=>{state.lang=state.lang==='ar'?'en':'ar';save();render()};function switchTo(id){state.active=id;filter='all';$('search').value='';resetForm();save();render()}
-$('events').onchange=()=>switchTo($('events').value);$('new').onclick=()=>{const e=fresh(T('new'));state.events.push(e);switchTo(e.id);$('name').focus()};$('delEvent').onclick=()=>{if(confirm(T('confirm'))){state.events=state.events.filter(e=>e.id!==current().id);if(!state.events.length)state.events.push(fresh(T('default')));switchTo(state.events[0].id)}};$('name').oninput=()=>{current().name=$('name').value.trim()||T('default');$('events').selectedOptions[0].textContent=current().name;save();renderBoard()};$('filter').onchange=()=>{filter=$('filter').value;renderBoard()};$('search').oninput=renderBoard;
-$('savePoints').onclick=()=>{const ns=[...$('points').querySelectorAll('input')],pk=$('perKill');if(ns.some(n=>n.value===''||!valid(+n.value,0,1000))||pk.value===''||!valid(+pk.value,0,100))return msg('bad');current().points=ns.map(n=>+n.value);current().perKill=+pk.value;if(save())msg('ok');renderBoard()};$('resetPoints').onclick=()=>{current().points=pts();current().perKill=1;save();render()};$('clear').onclick=()=>{if(confirm(T('confirm'))){current().results=[];current().logos=Object.create(null);resetForm();save();renderBoard()}};
-function download(blob,name){const url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
-$('copy').onclick=async()=>{const text=$('boardTitle').textContent+'\n'+standings().map(x=>`${x.pos}. ${x.name} — ${x.total} (${x.kills} ${T('kills')})`).join('\n');try{await navigator.clipboard.writeText(text);msg('copied')}catch(e){prompt(T('copy'),text)}};
-const cell=v=>'"'+String(v).replace(/^[\s]*[=+\-@]/,"'$&").replace(/"/g,'""')+'"';$('csv').onclick=()=>{const data=[['#',T('team'),T('wins'),T('placement'),T('kills'),T('kp'),T('total')],...standings().map(x=>[x.pos,x.name,x.wins,x.p,x.kills,x.kp,x.total])].map(r=>r.map(cell).join(',')).join('\r\n');download(new Blob(['\ufeff',data],{type:'text/csv;charset=utf-8'}),'standings.csv')};
-$('image').onclick=async()=>{const b=$('image');b.disabled=true;msg('loading');try{const c=await html2canvas($('board'),{scale:2,backgroundColor:'#121d2d',onclone:d=>{const area=d.getElementById('board'),sc=area.querySelector('.scroll');area.style.width=Math.max(area.offsetWidth,sc.scrollWidth+24)+'px';sc.style.overflow='visible'}});const blob=await new Promise((res,rej)=>c.toBlob(x=>x?res(x):rej(Error('image'))));const f=new File([blob],'standings.png',{type:'image/png'});if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e.name!=='AbortError')download(blob,f.name)}}else download(blob,f.name);msg('')}catch(e){msg('error')}finally{b.disabled=!standings().length}};
-$('backup').onclick=()=>download(new Blob([JSON.stringify(state)],{type:'application/json'}),'scrims-backup.json');$('restore').onclick=()=>$('file').click();$('file').onchange=async()=>{const f=$('file').files[0];try{if(!f)return;if(f.size>10000000)throw Error('size');const next=normalize(JSON.parse(await f.text()));if(confirm(T('restore'))){state=next;switchTo(next.active)}}catch(e){msg('bad')}finally{$('file').value=''}};
+const $ = id => document.getElementById(id), tg = window.Telegram?.WebApp;
+try {
+    tg?.ready();
+    tg?.expand();
+}
+catch (e) { }
+const ar = { title: 'حاسبة السكرمات PRO', subtitle: 'إدارة البطولات والرومات', events: 'البطولات', choose: 'اختيار البطولة', name: 'اسم البطولة', new: 'بطولة جديدة', delete: 'حذف البطولة', result: 'إدخال النتيجة', team: 'اسم الفريق', round: 'رقم الروم', rank: 'المركز', kills: 'القتلات', logo: 'شعار الفريق (اختياري)', add: 'إضافة النتيجة', edit: 'تعديل', remove: 'حذف', cancel: 'إلغاء التعديل', scoring: 'نظام النقاط المخصص', perKill: 'نقاط القتلة', save: 'حفظ', reset: 'الافتراضي', filter: 'عرض الرومات', search: 'بحث عن فريق', all: 'جميع الرومات', teams: 'الفرق', rounds: 'الرومات', placement: 'نقاط المركز', kp: 'نقاط القتلات', total: 'المجموع', wins: 'الفوز', image: 'حفظ صورة', copy: 'نسخ النتائج', csv: 'ملف CSV', history: 'سجل النتائج', clear: 'مسح النتائج', backup: 'النسخ الاحتياطي', export: 'تصدير البيانات', import: 'استيراد البيانات', empty: 'لا توجد نتائج', ok: 'تم الحفظ', error: 'تعذرت العملية', confirm: 'هل أنت متأكد؟', duplicate: 'توجد نتيجة لهذا الفريق في الروم. استبدالها؟', default: 'نتائج السكرم', copied: 'تم النسخ', loading: 'جاري إنشاء الصورة', bad: 'تحقق من البيانات', storage: 'تعذر الحفظ على الجهاز', restore: 'استبدال البيانات الحالية بالنسخة الاحتياطية؟' };
+const en = { title: 'Scrims Calculator PRO', subtitle: 'Tournament and match management', events: 'Tournaments', choose: 'Select tournament', name: 'Tournament name', new: 'New tournament', delete: 'Delete tournament', result: 'Enter result', team: 'Team name', round: 'Match number', rank: 'Placement', kills: 'Kills', logo: 'Team logo (optional)', add: 'Add result', edit: 'Edit', remove: 'Delete', cancel: 'Cancel edit', scoring: 'Custom scoring', perKill: 'Points per kill', save: 'Save', reset: 'Default', filter: 'Matches', search: 'Search team', all: 'All matches', teams: 'Teams', rounds: 'Matches', placement: 'Placement pts', kp: 'Kill pts', total: 'Total', wins: 'Wins', image: 'Save image', copy: 'Copy results', csv: 'CSV file', history: 'Match history', clear: 'Clear results', backup: 'Backup', export: 'Export data', import: 'Import data', empty: 'No results', ok: 'Saved', error: 'Action failed', confirm: 'Are you sure?', duplicate: 'Result already exists for this match. Replace it?', default: 'Scrim results', copied: 'Copied', loading: 'Creating image', bad: 'Check your data', storage: 'Local storage failed', restore: 'Replace current data with backup?' };
+Object.assign(ar, { leaderboard: 'الترتيب', analytics: 'تحليل الأداء', appearance: 'إعدادات الواجهة', theme: 'الثيم', gold: 'ذهبي', ice: 'أزرق جليدي', violet: 'بنفسجي', tie: 'حسم التعادل', tieKills: 'القتلات أولاً', tieWins: 'الفوز أولاً', tiePlace: 'نقاط المراكز أولاً', nextRound: 'الروم التالي', undo: 'تراجع عن آخر تغيير', leader: 'متصدر الترتيب', topKills: 'أعلى قتلات', chartHint: 'أفضل 5 فرق حسب النقاط', avg: 'متوسط النقاط لكل نتيجة', entries: 'النتائج المسجلة', print: 'طباعة', matches: 'لعب' });
+Object.assign(en, { leaderboard: 'Standings', analytics: 'Performance analytics', appearance: 'Appearance', theme: 'Theme', gold: 'Gold', ice: 'Ice blue', violet: 'Violet', tie: 'Tie breaker', tieKills: 'Kills first', tieWins: 'Wins first', tiePlace: 'Placement first', nextRound: 'Next match', undo: 'Undo last change', leader: 'Leader', topKills: 'Most kills', chartHint: 'Top 5 teams by points', avg: 'Average points per result', entries: 'Recorded results', print: 'Print', matches: 'Played' });
+const T = k => (state.lang === 'en' ? en : ar)[k], key = s => s.trim().toLowerCase(), uid = () => crypto.randomUUID?.() || Date.now().toString(36) + Math.random().toString(36).slice(2), pts = () => Array.from({ length: 25 }, (_, i) => [10, 6, 5, 4, 3, 2, 1, 1][i] || 0);
+const fresh = name => ({ id: uid(), name, points: pts(), perKill: 1, results: [], logos: Object.create(null), tie: "kills" }), valid = (x, a, b) => Number.isInteger(x) && x >= a && x <= b;
+function normalize(s) { if (!s || !Array.isArray(s.events) || !s.events.length)
+    throw Error('data'); const events = s.events.map(e => { if (typeof e.name !== 'string' || !Array.isArray(e.results) || !Array.isArray(e.points) || e.points.length !== 25 || !e.points.every(x => valid(x, 0, 1000)) || !valid(e.perKill, 0, 100))
+    throw Error('data'); const n = fresh(e.name.slice(0, 70)); n.id = typeof e.id === 'string' ? e.id : uid(); n.points = e.points; n.perKill = e.perKill; n.tie = ["kills", "wins", "placement"].includes(e.tie) ? e.tie : "kills"; const seen = new Set(); for (const r of e.results) {
+    if (typeof r.name !== 'string' || !r.name.trim() || !valid(r.round, 1, 100) || !valid(r.rank, 1, 25) || !valid(r.kills, 0, 99))
+        throw Error('data');
+    const k = JSON.stringify([key(r.name), r.round]);
+    if (seen.has(k))
+        throw Error('duplicate');
+    seen.add(k);
+    n.results.push({ id: uid(), name: r.name.slice(0, 45), round: r.round, rank: r.rank, kills: r.kills });
+} n.logos = Object.create(null); for (const [k, v] of Object.entries(e.logos || {})) {
+    if (typeof v === 'string' && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v) && v.length < 200000)
+        n.logos[k] = v;
+} return n; }); return { theme: ["gold", "ice", "violet"].includes(s.theme) ? s.theme : "gold", lang: s.lang === 'en' ? 'en' : 'ar', active: events.some(e => e.id === s.active) ? s.active : events[0].id, events }; }
+function load() { for (const k of ['scrims_pro_v5', 'scrims_pro_v4', 'scrims_pro_v3']) {
+    try {
+        const s = localStorage.getItem(k);
+        if (s)
+            return normalize(JSON.parse(s));
+    }
+    catch (e) { }
+} const e = fresh(ar.default); return { theme: 'gold', lang: 'ar', active: e.id, events: [e] }; }
+let state = load(), editing = null, filter = 'all';
+const current = () => state.events.find(e => e.id === state.active) || state.events[0];
+const msg = k => $('msg').textContent = T(k) || k;
+function save() { try {
+    localStorage.setItem('scrims_pro_v5', JSON.stringify(state));
+    return true;
+}
+catch (e) {
+    msg('storage');
+    return false;
+} }
+function el(tag, text, cls) { const n = document.createElement(tag); if (text !== undefined)
+    n.textContent = text; if (cls)
+    n.className = cls; return n; }
+function opt(v, t) { const n = el('option', t); n.value = v; return n; }
+function scores(rows) { const e = current(), m = new Map(); for (const r of rows) {
+    const k = key(r.name);
+    if (!m.has(k))
+        m.set(k, { k, name: r.name, p: 0, kills: 0, kp: 0, wins: 0, total: 0, matches: 0 });
+    const x = m.get(k);
+    x.p += e.points[r.rank - 1];
+    x.kills += r.kills;
+    x.kp += r.kills * e.perKill;
+    x.wins += Number(r.rank === 1);
+    x.matches++;
+    x.total = x.p + x.kp;
+} return [...m.values()].sort((a, b) => b.total - a.total || (e.tie === "wins" ? b.wins - a.wins : e.tie === "placement" ? b.p - a.p : b.kills - a.kills) || b.kills - a.kills || b.wins - a.wins || b.p - a.p || a.name.localeCompare(b.name)); }
+function rows() { return current().results.filter(r => filter === 'all' || String(r.round) === filter); }
+function standings() { return scores(rows()).map((x, i) => ({ ...x, pos: i + 1 })).filter(x => x.k.includes(key($('search').value))); }
+function resetForm() { editing = null; $('team').value = ''; $('rank').value = ''; $('kills').value = 0; $('logo').value = ''; $('cancel').hidden = true; $('add').textContent = T('add'); }
+function render() { document.body.dataset.theme = state.theme || "gold"; $("theme").value = state.theme || "gold"; $("tie").value = current().tie || "kills"; document.documentElement.lang = state.lang; document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr'; document.querySelectorAll('[data-t]').forEach(n => n.textContent = T(n.dataset.t)); $('lang').textContent = state.lang === 'ar' ? 'EN' : 'عربي'; $('add').textContent = T(editing ? 'save' : 'add'); const e = current(); $('events').replaceChildren(...state.events.map(x => opt(x.id, x.name))); $('events').value = e.id; $('name').value = e.name; $('points').replaceChildren(...e.points.map((p, i) => { const l = el('label', `${T('rank')} ${i + 1}`), n = el('input'); n.type = 'number'; n.min = 0; n.max = 1000; n.value = p; l.append(n); return l; })); $('perKill').value = e.perKill; renderBoard(); }
+function renderBoard() { const e = current(), rounds = [...new Set(e.results.map(r => r.round))].sort((a, b) => a - b); if (filter !== 'all' && !rounds.includes(+filter))
+    filter = 'all'; $('filter').replaceChildren(opt('all', T('all')), ...rounds.map(n => opt(n, n))); $('filter').value = filter; const rr = rows(), list = standings(); renderAnalytics(rr); $('boardTitle').textContent = e.name + (filter === 'all' ? '' : ' • ' + T('round') + ' ' + filter); $('countTeams').textContent = scores(rr).length; $('countRounds').textContent = new Set(rr.map(r => r.round)).size; $('countKills').textContent = rr.reduce((a, r) => a + r.kills, 0); $('teams').replaceChildren(...scores(e.results).map(x => opt(x.name, x.name))); const area = $('table'); area.replaceChildren(); if (!list.length)
+    area.append(el('p', T('empty')));
+else {
+    const tb = el('table'), head = tb.createTHead().insertRow();
+    ['#', T('team'), T('matches'), T('wins'), T('placement'), T('kills'), T('kp'), T('total')].forEach(t => head.append(el('th', t)));
+    const body = tb.createTBody();
+    for (const x of list) {
+        const r = body.insertRow();
+        r.insertCell().append(el('span', x.pos, 'rank r' + x.pos));
+        const w = el('div', undefined, 'team');
+        const logo = e.logos[x.k];
+        if (typeof logo === 'string') {
+            const im = el('img');
+            im.src = logo;
+            im.alt = '';
+            w.append(im);
+        }
+        w.append(el('strong', x.name));
+        r.insertCell().append(w);
+        for (const v of [x.matches, x.wins, x.p, x.kills, x.kp, x.total])
+            r.insertCell().textContent = v;
+    }
+    area.append(tb);
+} for (const k of ['image', 'copy', 'csv'])
+    $(k).disabled = !list.length; const h = $('history'); h.replaceChildren(); const history = [...rr].filter(r => key(r.name).includes(key($('search').value))).sort((a, b) => b.round - a.round || a.rank - b.rank); if (!history.length)
+    h.append(el('p', T('empty'))); for (const r of history) {
+    const item = el('div', undefined, 'item'), info = el('div'), actions = el('div');
+    info.append(el('strong', r.name), el('small', `${T('round')} ${r.round} | #${r.rank} | ${T('kills')}: ${r.kills}`));
+    const b = el('button', T('edit')), d = el('button', T('remove'), 'red');
+    b.onclick = () => { editing = r.id; $('team').value = r.name; $('round').value = r.round; $('rank').value = r.rank; $('kills').value = r.kills; $('logo').value = ''; $('cancel').hidden = false; $('add').textContent = T('save'); $('form').scrollIntoView({ behavior: 'smooth' }); };
+    d.onclick = () => { if (confirm(T('confirm'))) {
+        remember();
+        e.results = e.results.filter(x => x.id !== r.id);
+        if (editing === r.id)
+            resetForm();
+        save();
+        renderBoard();
+    } };
+    actions.append(b, d);
+    item.append(info, actions);
+    h.append(item);
+} }
+async function readLogo(file) { if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || file.size > 8000000)
+    throw Error('file'); const url = URL.createObjectURL(file); try {
+    const im = new Image();
+    im.src = url;
+    await im.decode();
+    const c = document.createElement('canvas');
+    c.width = c.height = 96;
+    const s = Math.min(96 / im.width, 96 / im.height);
+    c.getContext('2d').drawImage(im, (96 - im.width * s) / 2, (96 - im.height * s) / 2, im.width * s, im.height * s);
+    return c.toDataURL('image/png');
+}
+finally {
+    URL.revokeObjectURL(url);
+} }
+$('form').onsubmit = async (ev) => { ev.preventDefault(); const e = current(), id = editing, name = $('team').value.trim(), round = +$('round').value, rank = +$('rank').value, kills = +$('kills').value; if (!name || !valid(round, 1, 100) || !valid(rank, 1, 25) || !valid(kills, 0, 99))
+    return msg('bad'); const dup = e.results.find(r => r.id !== id && r.round === round && key(r.name) === key(name)); if (dup && !confirm(T('duplicate')))
+    return; $('add').disabled = true; try {
+    const f = $('logo').files[0], logo = f ? await readLogo(f) : null;
+    if (e !== current() || id !== editing)
+        return;
+    remember();
+    if (logo)
+        Object.defineProperty(e.logos, key(name), { value: logo, writable: true, enumerable: true, configurable: true });
+    e.results = e.results.filter(r => r.id !== id && r.id !== dup?.id);
+    e.results.push({ id: id || dup?.id || uid(), name, round, rank, kills });
+    resetForm();
+    if (save())
+        msg('ok');
+    renderBoard();
+    try {
+        tg?.HapticFeedback?.impactOccurred('light');
+    }
+    catch (e) { }
+}
+catch (e) {
+    msg('error');
+}
+finally {
+    $('add').disabled = false;
+} };
+$('cancel').onclick = resetForm;
+$('lang').onclick = () => { state.lang = state.lang === 'ar' ? 'en' : 'ar'; save(); render(); };
+function switchTo(id) { state.active = id; filter = 'all'; $('search').value = ''; resetForm(); save(); render(); }
+$('events').onchange = () => switchTo($('events').value);
+$('new').onclick = () => { const e = fresh(T('new')); state.events.push(e); switchTo(e.id); $('name').focus(); };
+$('delEvent').onclick = () => { if (confirm(T('confirm'))) {
+    remember();
+    state.events = state.events.filter(e => e.id !== current().id);
+    if (!state.events.length)
+        state.events.push(fresh(T('default')));
+    switchTo(state.events[0].id);
+} };
+$('name').oninput = () => { current().name = $('name').value.trim() || T('default'); $('events').selectedOptions[0].textContent = current().name; save(); renderBoard(); };
+$('filter').onchange = () => { filter = $('filter').value; renderBoard(); };
+$('search').oninput = renderBoard;
+$('savePoints').onclick = () => { const ns = [...$('points').querySelectorAll('input')], pk = $('perKill'); if (ns.some(n => n.value === '' || !valid(+n.value, 0, 1000)) || pk.value === '' || !valid(+pk.value, 0, 100))
+    return msg('bad'); remember(); current().points = ns.map(n => +n.value); current().perKill = +pk.value; if (save())
+    msg('ok'); renderBoard(); };
+$('resetPoints').onclick = () => { remember(); current().points = pts(); current().perKill = 1; save(); render(); };
+$('clear').onclick = () => { if (confirm(T('confirm'))) {
+    remember();
+    current().results = [];
+    current().logos = Object.create(null);
+    resetForm();
+    save();
+    renderBoard();
+} };
+function download(blob, name) { const url = URL.createObjectURL(blob), a = el('a'); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000); }
+$('copy').onclick = async () => { const text = $('boardTitle').textContent + '\n' + standings().map(x => `${x.pos}. ${x.name} — ${x.total} (${x.kills} ${T('kills')})`).join('\n'); try {
+    await navigator.clipboard.writeText(text);
+    msg('copied');
+}
+catch (e) {
+    prompt(T('copy'), text);
+} };
+const cell = v => '"' + String(v).replace(/^[\s]*[=+\-@]/, "'$&").replace(/"/g, '""') + '"';
+$('csv').onclick = () => { const data = [['#', T('team'), T('matches'), T('wins'), T('placement'), T('kills'), T('kp'), T('total')], ...standings().map(x => [x.pos, x.name, x.matches, x.wins, x.p, x.kills, x.kp, x.total])].map(r => r.map(cell).join(',')).join('\r\n'); download(new Blob(['\ufeff', data], { type: 'text/csv;charset=utf-8' }), 'standings.csv'); };
+$('image').onclick = async () => { const b = $('image'); b.disabled = true; msg('loading'); try {
+    const c = await html2canvas($('board'), { scale: 2, backgroundColor: getComputedStyle($('board')).backgroundColor, onclone: d => { const area = d.getElementById('board'), sc = area.querySelector('.scroll'); area.style.width = Math.max(area.offsetWidth, sc.scrollWidth + 24) + 'px'; sc.style.overflow = 'visible'; } });
+    const blob = await new Promise((res, rej) => c.toBlob(x => x ? res(x) : rej(Error('image'))));
+    const f = new File([blob], 'standings.png', { type: 'image/png' });
+    if (navigator.canShare?.({ files: [f] })) {
+        try {
+            await navigator.share({ files: [f] });
+        }
+        catch (e) {
+            if (e.name !== 'AbortError')
+                download(blob, f.name);
+        }
+    }
+    else
+        download(blob, f.name);
+    msg('');
+}
+catch (e) {
+    msg('error');
+}
+finally {
+    b.disabled = !standings().length;
+} };
+$('backup').onclick = () => download(new Blob([JSON.stringify(state)], { type: 'application/json' }), 'scrims-backup.json');
+$('restore').onclick = () => $('file').click();
+$('file').onchange = async () => { const f = $('file').files[0]; try {
+    if (!f)
+        return;
+    if (f.size > 10000000)
+        throw Error('size');
+    const next = normalize(JSON.parse(await f.text()));
+    if (confirm(T('restore'))) {
+        remember();
+        state = next;
+        switchTo(next.active);
+    }
+}
+catch (e) {
+    msg('bad');
+}
+finally {
+    $('file').value = '';
+} };
+let previous = null;
+function remember() { previous = JSON.stringify(state); $('undo').disabled = false; }
+$('undo').onclick = () => {
+    if (!previous)
+        return;
+    state = normalize(JSON.parse(previous));
+    previous = null;
+    $('undo').disabled = true;
+    switchTo(state.active);
+    msg('ok');
+};
+$('theme').onchange = () => { state.theme = $('theme').value; document.body.dataset.theme = state.theme; save(); };
+$('tie').onchange = () => { remember(); current().tie = $('tie').value; save(); renderBoard(); };
+$('nextRound').onclick = () => { resetForm(); $('round').value = Math.min(100, Math.max(0, ...current().results.map(r => r.round)) + 1); $('team').focus(); };
+$('print').onclick = () => window.print();
+function renderAnalytics(rr) {
+    const ranking = scores(rr), best = ranking[0], frag = [...ranking].sort((a, b) => b.kills - a.kills || b.total - a.total)[0];
+    $('leader').textContent = best ? `${best.name} · ${best.total}` : '—';
+    $('topKills').textContent = frag ? `${frag.name} · ${frag.kills}` : '—';
+    $('entryCount').textContent = rr.length;
+    $('average').textContent = rr.length ? (ranking.reduce((s, x) => s + x.total, 0) / rr.length).toFixed(1) : '0';
+    const chart = $('chart');
+    chart.replaceChildren();
+    if (!ranking.length) {
+        chart.append(el('p', T('empty')));
+        return;
+    }
+    const max = Math.max(1, ...ranking.map(x => x.total));
+    for (const x of ranking.slice(0, 5)) {
+        const row = el('div', undefined, 'chart-row'), track = el('div', undefined, 'track'), fill = el('div', undefined, 'fill');
+        fill.style.width = (100 * x.total / max) + '%';
+        track.append(fill);
+        row.append(el('span', x.name), track, el('span', x.total));
+        chart.append(row);
+    }
+}
 render();
 </script></body></html>
