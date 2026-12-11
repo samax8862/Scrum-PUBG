@@ -2,778 +2,184 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>PUBG Scrims PRO V7</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14151c">
+<meta name="description" content="لمّة — مساحة عمل للصور والملفات والدراسة والتصميم">
+<title>لمّة | LAMMA</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#090d16;color:#f1f5f9;font:15px system-ui,sans-serif;color-scheme:dark}
-main{max-width:850px;margin:auto;padding:18px 12px 45px}
-header,section{background:linear-gradient(140deg,#192439,#101725);border:1px solid #29364a;border-radius:16px;padding:15px;margin-bottom:12px}
-header{display:flex;justify-content:space-between;align-items:center}
-h1{font-size:23px;color:#ffc34b;margin:4px 0}
-h2{font-size:17px;margin:0 0 12px}
-small,label,th{color:#aab8ce}
-label{display:block;font-size:13px}
-input,select,button{font:inherit;color:inherit;border:1px solid #334158;border-radius:9px;padding:10px;background:#0b1321;min-width:0}
-input,select{width:100%;margin-top:5px}
-button{cursor:pointer;font-weight:700}
-button:disabled{opacity:.5}
-button.gold{background:#ffc34b;color:#111;border-color:#ffc34b}
-button.red{color:#ff9c9c}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.full{grid-column:1/-1}
-.buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.buttons button{flex:1}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0}
-.stats div{background:#0b1321;padding:10px 3px;text-align:center;border-radius:9px}
-.stats b{display:block;color:#ffc34b;font-size:22px}
-#board{background:#121d2d;padding:12px;border-radius:10px}
-#board h2{color:#ffc34b;overflow-wrap:anywhere}
-.scroll{overflow:auto}
-table{width:100%;border-collapse:collapse;font-size:12px}
-td,th{text-align:start;padding:9px 4px;border-bottom:1px solid #29364a}
-td{overflow-wrap:anywhere}
-td:last-child{font-weight:bold;color:#ffc34b}
-.team{display:flex;align-items:center;gap:5px}
-.team img{width:26px;height:26px;object-fit:contain;border-radius:5px}
-.rank{display:inline-block;padding:4px 7px;background:#29364a;border-radius:6px}
-.r1{background:#ffc34b;color:#111}
-.r2{background:#cbd5e1;color:#111}
-.r3{background:#a86432;color:#fff}
-.item{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid #29364a}
-.item button{padding:6px;font-size:12px}
-.item small{display:block}
-.item>div:first-child{min-width:0;overflow-wrap:anywhere}
-.points{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
-summary{cursor:pointer;font-weight:bold}
-#msg{color:#ffc34b;min-height:20px;margin:8px 0}
-footer{text-align:center;font-size:11px;color:#aab8ce;margin-top:10px}
-[hidden]{display:none!important}
-@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-.points{grid-template-columns:repeat(8,1fr)}}
-:root{--accent:#ffc34b;--surface:#131e30;--page:#090d16;--line:#29364a}
-body{background:var(--page)}
-body[data-theme="ice"]{--accent:#67e8f9;--surface:#10263a;--page:#071625;--line:#25455a}
-body[data-theme="violet"]{--accent:#c4b5fd;--surface:#251d3c;--page:#100c20;--line:#40335c}
-header,section{background:var(--surface);border-color:var(--line)}
-h1,#board h2,.stats b,td:last-child,#msg{color:var(--accent)}
-button.gold,.r1{background:var(--accent);border-color:var(--accent);color:#101522}
-.hero{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px;border-radius:10px;background:#0b1321;margin:10px 0}
-.hero strong{color:var(--accent);display:block;overflow-wrap:anywhere}
-.hero small{display:block;margin-top:3px}
-.chart-row{display:grid;grid-template-columns:minmax(65px,1fr) 2fr 45px;align-items:center;gap:8px;margin:9px 0}
-.chart-row span{overflow-wrap:anywhere;font-size:12px}
-.track{height:10px;background:#29364a;border-radius:20px;overflow:hidden}
-.fill{height:100%;background:var(--accent);border-radius:20px}
-#board{background:var(--surface)}
-#board table{min-width:420px}
-.nav{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
-.nav a{color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px;text-decoration:none;font-size:12px;flex:1;text-align:center}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media print{body{background:white;color:#111}
-body main> :not(#resultsPanel){display:none!important}
-#resultsPanel{border:0;background:white;padding:0}
-#resultsPanel> :not(#board){display:none!important}
-#board{background:white;color:#111}
-#board h2,td:last-child,.stats b{color:#111}
-.stats div,.hero{background:#eee;color:#111}
-.scroll{overflow:visible}
-footer,small,th{color:#333}}
-
-textarea{width:100%;min-height:100px;background:#0b1321;color:inherit;border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit;resize:vertical}
-.notice{color:#aab8ce;font-size:12px;line-height:1.7;margin:8px 0}
-#imagePreview,#ocrPreview{display:block;width:100%;max-height:520px;object-fit:contain;border-radius:10px;background:#0b1321;margin:10px 0}
-#ocrRows{overflow:auto}#ocrRows table{min-width:330px}#ocrRows input{min-width:55px;padding:7px}#ocrRows input[type=text]{min-width:120px}
-progress{width:100%;accent-color:var(--accent)}
-#imageStatus,#ocrStatus,#shareStatus{color:var(--accent);min-height:20px}
-#imagePanel a{display:inline-block;color:var(--accent);padding:8px}
-
-body main{padding-bottom:100px}h3{font-size:15px;margin:20px 0 10px;color:var(--accent)}
-.nav{position:sticky;bottom:0;z-index:5;background:var(--page);padding:7px 0;box-shadow:0 -4px 16px #0005;order:99}
-main{display:flex;flex-direction:column}.nav a{min-width:60px}.item>div:last-child{display:flex;gap:4px;flex-wrap:wrap;justify-content:end}.autoLive{display:flex;gap:8px;align-items:center;margin:12px 0}.autoLive input{width:auto;margin:0}input[type=color]{height:44px;padding:4px}#publicLink{direction:ltr}.scroll table{min-width:310px}.nav a:hover{border-color:var(--accent)}
-@media print{main{display:block}.nav{display:none!important}}
+:root{color-scheme:dark;--bg:#14151c;--panel:#1f212b;--sub:#272936;--line:#353748;--text:#f8f7fc;--muted:#b3b5c8;--accent:#b7a6ff;--ink:#22164b;--good:#a8e8c9;--r:20px}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f4fb;--panel:#fff;--sub:#eeebf7;--line:#ded9ec;--text:#222139;--muted:#625f78;--accent:#6246c8;--ink:#fff;--good:#216d4c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:wait}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}button{touch-action:manipulation}a{color:var(--accent)}
+.shell{max-width:780px;margin:auto;padding:0 16px 48px}header{position:sticky;top:0;z-index:10;background:var(--bg);padding:12px 0 8px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border-radius:15px;background:#b7a6ff;color:#22164b;display:grid;place-items:center;flex:none}.mark svg{width:29px}.brand h1{font-size:22px;margin:0;line-height:1.2}.brand small{color:var(--muted);font-size:11px;letter-spacing:1px}.spacer{flex:1}.iconbtn{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);padding:8px 12px}.nav{display:flex;gap:6px;margin-top:12px;overflow:auto;scrollbar-width:none}.nav button{white-space:nowrap;border:0;border-radius:12px;background:transparent;color:var(--muted);padding:8px 12px;font-weight:700}.nav button[aria-current=page]{background:var(--accent);color:var(--ink)}main{padding-top:18px}section[hidden]{display:none!important}.hero{background:#b7a6ff;color:#22164b;border-radius:26px;padding:24px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;left:-25px;bottom:-75px;width:170px;height:170px;border:25px solid #ffffff33;border-radius:50%;pointer-events:none}.hero h2{font-size:clamp(24px,6vw,34px);line-height:1.3;margin:4px 0 10px}.hero p{max-width:440px;margin:0 0 16px}.hero .primary{background:#22164b;color:#fff}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.5px}.primary,.secondary,.danger{border:0;border-radius:12px;padding:10px 15px;font-weight:700;background:var(--accent);color:var(--ink)}.secondary{background:var(--sub);color:var(--text);border:1px solid var(--line)}.danger{background:transparent;color:#ef8585;border:1px solid var(--line)}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:24px 0 10px}.heading h2,.heading h3{margin:0;font-size:18px}.muted,small{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:var(--r);padding:16px;text-align:start;min-height:115px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}.tile strong{font-size:16px}.tile small{font-size:12px;line-height:1.5}.glyph{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:var(--sub);color:var(--accent);margin-bottom:5px}.glyph svg{width:21px;height:21px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:17px;margin:12px 0}.panel h2,.panel h3{margin:0 0 8px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:5px;margin:8px 0;min-width:0}.field span{color:var(--muted);font-size:13px}input,select,textarea{width:100%;min-width:0;background:var(--sub);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:10px}input[type=color]{padding:4px;height:42px}textarea{min-height:96px;resize:vertical}input[type=file]{font-size:12px}input[type=range]{padding:5px}canvas{display:block;max-width:100%;height:auto;margin:10px auto;border-radius:10px;background:#fff}#imageCanvas{max-height:390px;object-fit:contain}#designCanvas{max-height:430px}#qrView{display:grid;place-items:center;background:white;padding:16px;width:max-content;max-width:100%;margin:12px auto;border-radius:12px}#qrView:empty{display:none}#qrView canvas,#qrView img{max-width:100%;height:auto;margin:0;border-radius:0}.result{background:var(--sub);border-radius:12px;padding:12px;overflow-wrap:anywhere;white-space:pre-wrap}.status{min-height:24px;color:var(--good);font-size:13px}.status.error{color:#ee8b8b}.listitem{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere}.listitem:last-child{border-bottom:0}.listitem div{min-width:0;flex:1}.mini{padding:6px 10px;font-size:12px}.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.tabs button.active{background:var(--accent);color:var(--ink)}.notice{font-size:12px;color:var(--muted);border-inline-start:3px solid var(--accent);padding-inline-start:10px;margin:10px 0}.stat{font-size:30px;font-weight:800;line-height:1.4}.empty{color:var(--muted);padding:10px 0}.search{margin:12px 0}.pagehead h2{margin:0;font-size:25px}.pagehead p{margin:0;color:var(--muted)}.favorites{display:flex;flex-wrap:wrap;gap:7px}.star{margin-inline-start:auto;color:var(--accent);background:none;border:0;font-size:20px;padding:2px 8px}.toolhead{display:flex;align-items:center;justify-content:space-between}.previewrow{display:flex;gap:10px;overflow:auto}.previewrow img{height:65px;width:52px;object-fit:cover;border-radius:5px}.previewrow div{min-width:85px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:start}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:start}td input{min-width:70px}.footer{font-size:12px;color:var(--muted);text-align:center;margin-top:28px}.hidden{display:none!important}@media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.shell{padding-inline:24px}}@media(max-width:500px){.nav{gap:3px}.nav button{flex:1;padding:8px 6px;font-size:13px}}@media(max-width:360px){.fields{grid-template-columns:1fr}.tile{padding:12px}.nav button{padding:7px 9px}}@media(prefers-reduced-motion:no-preference){.tile:active,.primary:active{transform:scale(.98)}}
 </style>
 </head>
 <body>
-<main>
+<div class="shell">
 <header>
-<div><small>ESPORTS / SCRIMS V7</small>
-<h1 data-t="title"></h1><small data-t="subtitle"></small></div>
-<button id="lang">EN</button>
+  <div class="brand"><div class="mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 16a11 11 0 0 1 22 0M5 16a11 11 0 0 0 22 0M11 16a5 5 0 0 1 10 0M11 16a5 5 0 0 0 10 0"/><path d="M16 5v5M16 22v5"/></svg></div><div><h1>لمّة</h1><small>LAMMA / مساحة أدواتك</small></div><div class="spacer"></div><button class="iconbtn" id="theme" aria-label="تبديل المظهر">◐</button><button class="iconbtn" id="shareApp">مشاركة</button></div>
+  <nav class="nav" aria-label="التنقل الرئيسي"><button data-go="home" aria-current="page">الرئيسية</button><button data-go="tools">الأدوات</button><button data-go="files">مساحتي</button><button data-go="study">دراستي</button><button data-go="settings">المزيد</button></nav>
 </header>
-<nav class="nav"><a href="#eventPanel" data-t="events"></a><a href="#entryPanel" data-t="result"></a><a href="#resultsPanel" data-t="leaderboard"></a><a href="#analytics" data-t="analytics"></a>
-<a href="#managePanel" data-t="manage"></a><a href="#playersPanel" data-t="playerStats"></a><a href="#archivePanel" data-t="champions"></a><a href="#cloudPanel" data-t="cloud"></a><a href="#ocrPanel" data-t="ocr"></a><a href="#sharePanel" data-t="shareApp"></a></nav>
-<section>
-<h2 data-t="appearance"></h2>
-<div class="grid">
-<label><span data-t="theme"></span><select id="theme"><option value="gold" data-t="gold"></option><option value="ice" data-t="ice"></option><option value="violet" data-t="violet"></option></select></label>
-<label><span data-t="tie"></span><select id="tie"><option value="kills" data-t="tieKills"></option><option value="wins" data-t="tieWins"></option><option value="placement" data-t="tiePlace"></option></select></label></div>
+<main>
+<section id="home">
+  <div class="hero"><div class="eyebrow">مساحة واحدة، أكثر من مهمة</div><h2>شنو تريد تنجز اليوم؟</h2><p>حوّل صورك وملفاتك، رتّب دراستك، وصمّم منشوراتك — بدون التنقل بين البوتات.</p><button class="primary" data-go="workspace">ابدأ بصورة أو ملف +</button></div>
+  <div class="heading"><h2>أدواتك السريعة</h2><button class="secondary mini" data-go="tools">عرض الكل</button></div><div class="grid" id="quickGrid"></div>
+  <div class="heading"><h2>المفضلة</h2></div><div id="favHome" class="favorites"></div>
+  <div class="heading"><h2>آخر استخدام</h2></div><div id="recentHome" class="panel"></div>
 </section>
-<section id="eventPanel">
-<h2 data-t="events"></h2>
-<div class="grid">
-<label><span data-t="choose"></span><select id="events"></select></label>
-<label><span data-t="name"></span><input id="name" maxlength="70"></label></div>
-<div class="buttons">
-<button id="new" data-t="new"></button>
-<button id="delEvent" class="red" data-t="delete"></button></div>
+<section id="tools" hidden><div class="pagehead"><h2>كل الأدوات</h2><p>ابحث عن المهمة اللي تحتاجها.</p></div><input class="search" id="search" type="search" placeholder="بحث: ضغط، PDF، معدل..." aria-label="بحث الأدوات"><div id="allGrid" class="grid"></div></section>
+<section id="workspace" hidden>
+  <div class="pagehead toolhead"><div><h2>مساحة الصور</h2><p>صورة واحدة، أكثر من عملية.</p></div><button class="star" data-fav="workspace" aria-label="المفضلة">☆</button></div>
+  <div class="panel"><label class="field"><span>اختر صورة من جهازك</span><input id="imageInput" type="file" accept="image/*"></label><p class="notice">الصورة تبقى بالذاكرة أثناء فتح التطبيق. ما نرفعها إلى خادم خاص بنا.</p><div id="imageMeta" class="status" role="status"></div><canvas id="imageCanvas" width="1" height="1" class="hidden"></canvas>
+  <div class="fields"><label class="field"><span>العرض بالبكسل</span><input id="imageWidth" type="number" min="1" max="4096" value="1080"></label><label class="field"><span>قص من المنتصف</span><select id="imageCrop"><option value="original">الأصلية</option><option value="1">مربع 1:1</option><option value="1.7777778">عرض 16:9</option><option value="0.8">منشور 4:5</option><option value="0.5625">ستوري 9:16</option></select></label><label class="field"><span>الفلتر</span><select id="imageFilter"><option value="none">بدون</option><option value="grayscale(1)">أبيض وأسود</option><option value="contrast(1.2) brightness(1.1)">وضوح</option><option value="sepia(.7)">دافئ</option></select></label><label class="field"><span>الصيغة</span><select id="imageFormat"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></label></div>
+  <label class="field"><span>الجودة <b id="qualityLabel">80%</b> (JPG / WebP)</span><input id="imageQuality" type="range" min="20" max="100" value="80"></label>
+  <div class="actions"><button class="secondary" id="rotate">تدوير 90°</button><button class="secondary" id="resetImage">إرجاع الأصل</button><button class="primary" id="saveImage">حفظ الصورة</button><button class="secondary" id="imageToPdf">إلى PDF</button><button class="secondary" id="imageToOcr">استخراج النص</button><button class="secondary" id="imageToBook">إضافة للملزمة</button></div><div id="imageStatus" class="status" role="status"></div></div>
 </section>
-<section id="managePanel">
-<h2 data-t="manage"></h2>
-<div class="grid">
-<label><span data-t="stage"></span><select id="stage"><option value="groups" data-t="groups"></option><option value="final" data-t="final"></option><option value="single" data-t="single"></option></select></label>
-<label><span data-t="groupFilter"></span><select id="groupFilter"></select></label>
-</div>
-<h3 data-t="roster"></h3>
-<form id="rosterForm" class="grid">
-<label><span data-t="team"></span><input id="rosterTeam" required maxlength="45"></label>
-<label><span data-t="group"></span><input id="rosterGroup" maxlength="20" placeholder="A"></label>
-<label class="full"><span data-t="players"></span><input id="rosterPlayers" maxlength="250" placeholder="Player 1, Player 2"></label>
-<label class="full"><span data-t="logo"></span><input id="rosterLogo" type="file" accept="image/png,image/jpeg,image/webp"></label>
-<button class="gold full" data-t="saveTeam"></button>
-</form><div id="rosterList"></div>
-<h3 data-t="schedule"></h3>
-<form id="scheduleForm" class="grid">
-<label><span data-t="round"></span><input id="scheduleRound" type="number" min="1" max="100" required></label>
-<label><span data-t="map"></span><select id="scheduleMap"><option>Erangel</option><option>Miramar</option><option>Sanhok</option><option>Vikendi</option><option>Livik</option><option>Rondo</option></select></label>
-<label><span data-t="stage"></span><select id="scheduleStage"><option value="groups" data-t="groups"></option><option value="final" data-t="final"></option><option value="single" data-t="single"></option></select></label>
-<label><span data-t="date"></span><input id="scheduleDate" type="datetime-local" required></label>
-<button class="gold full" data-t="saveMatch"></button>
-</form><p class="notice" data-t="calendarHint"></p><div id="scheduleList"></div>
-<h3 data-t="penalties"></h3>
-<form id="penaltyForm" class="grid">
-<label><span data-t="team"></span><input id="penaltyTeam" list="teams" required maxlength="45"></label>
-<label><span data-t="round"></span><input id="penaltyRound" type="number" min="1" max="100" required></label>
-<label><span data-t="deduct"></span><input id="penaltyPoints" type="number" min="1" max="1000" required></label>
-<label><span data-t="reason"></span><input id="penaltyReason" maxlength="100" required></label>
-<button class="gold full" data-t="addPenalty"></button>
-</form><div id="penaltyList"></div>
-</section>
-<section id="playersPanel">
-<h2 data-t="playerStats"></h2><p class="notice" data-t="playerHint"></p>
-<form id="playerForm" class="grid">
-<label><span data-t="team"></span><input id="playerTeam" list="teams" required maxlength="45"></label>
-<label><span data-t="player"></span><input id="playerName" required maxlength="45"></label>
-<label><span data-t="round"></span><input id="playerRound" type="number" min="1" max="100" required></label>
-<label><span data-t="kills"></span><input id="playerKills" type="number" min="0" max="99" required></label>
-<label><span data-t="damage"></span><input id="playerDamage" type="number" min="0" max="99999" required></label>
-<button class="gold full" data-t="savePlayer"></button>
-</form><div class="hero"><div><small>MVP</small><strong id="mvp">—</strong></div></div><div id="playerList" class="scroll"></div><div id="playerRecords"></div>
-<h3 data-t="compare"></h3><div class="grid"><select id="compareA" aria-label="Team A"></select><select id="compareB" aria-label="Team B"></select></div><div id="comparison" class="scroll"></div>
-</section>
-<section id="archivePanel"><h2 data-t="champions"></h2><button id="archiveWinner" class="gold" data-t="archiveWinner"></button><div id="championsList"></div><h3 data-t="audit"></h3><div id="auditList"></div></section>
-<section id="cloudPanel">
-<h2 data-t="cloud"></h2><p class="notice" data-t="cloudHint"></p>
-<div class="grid"><label><span>Supabase URL</span><input id="cloudUrl" type="url" placeholder="https://project.supabase.co"></label><label><span>Publishable / anon key</span><input id="cloudKey" autocomplete="off"></label><label><span data-t="email"></span><input id="cloudEmail" type="email" autocomplete="username"></label><label><span data-t="password"></span><input id="cloudPassword" type="password" autocomplete="current-password"></label></div>
-<div class="buttons"><button id="cloudConnect" data-t="connect"></button><button id="cloudLogin" class="gold" data-t="login"></button><button id="cloudLogout" data-t="logout"></button></div>
-<div class="buttons"><button id="cloudSave" data-t="cloudSave"></button><button id="cloudLoad" data-t="cloudLoad"></button><button id="cloudPublish" class="gold" data-t="publish"></button><button id="cloudUnpublish" data-t="unpublish"></button></div>
-<label class="autoLive"><input id="autoPublish" type="checkbox" disabled><span data-t="autoLive"></span></label><p class="notice" data-t="publicHint"></p><p id="cloudStatus" role="status"></p><input id="publicLink" readonly hidden><button id="copyPublic" hidden data-t="copyLink"></button>
-</section>
-<section id="publicPanel" hidden><h2 data-t="live"></h2><h3 id="liveTitle"></h3><div id="liveTable" class="scroll"></div><p id="liveStatus" role="status"></p><button id="liveRefresh" data-t="refresh"></button></section>
-
-<section id="entryPanel">
-<h2 data-t="result"></h2>
-<form id="form" class="grid">
-<label><span data-t="team"></span><input id="team" list="teams" required maxlength="45"><datalist id="teams"></datalist></label>
-<label><span data-t="round"></span><input id="round" type="number" min="1" max="100" value="1" required></label>
-<label><span data-t="rank"></span><input id="rank" type="number" min="1" max="25" required></label>
-<label><span data-t="kills"></span><input id="kills" type="number" min="0" max="99" value="0" required></label>
-<label class="full"><span data-t="logo"></span><input id="logo" type="file" accept="image/png,image/jpeg,image/webp"></label>
-<button class="gold full" id="add" type="submit" data-t="add"></button>
-<button id="cancel" class="full" type="button" hidden data-t="cancel"></button>
-</form>
-<div class="buttons">
-<button id="nextRound" data-t="nextRound"></button>
-<button id="undo" data-t="undo" disabled></button></div>
-<div id="msg" role="status"></div>
-</section>
-<section>
-<details><summary data-t="scoring"></summary>
-<div id="points" class="points"></div>
-<label><span data-t="perKill"></span><input id="perKill" type="number" min="0" max="100"></label>
-<div class="buttons">
-<button id="savePoints" class="gold" data-t="save"></button>
-<button id="resetPoints" data-t="reset"></button></div>
-</details>
-</section>
-<section id="ocrPanel">
-<h2 data-t="ocr"></h2>
-<p class="notice" data-t="ocrHint"></p>
-<label><span data-t="ocrFile"></span><input id="ocrFile" type="file" accept="image/png,image/jpeg,image/webp"></label>
-<img id="ocrPreview" hidden alt="Screenshot preview">
-<div class="grid"><label><span data-t="round"></span><input id="ocrRound" type="number" min="1" max="100" value="1"></label><label><span data-t="ocrLanguage"></span><select id="ocrLanguage"><option value="eng">English</option><option value="ara+eng">عربي + English</option></select></label></div>
-<div class="buttons"><button id="ocrRun" class="gold" data-t="ocrRun"></button></div>
-<progress id="ocrProgress" max="100" value="0" hidden></progress><p id="ocrStatus" role="status"></p>
-<label><span data-t="ocrText"></span><textarea id="ocrText" placeholder="1 Team Alpha 12"></textarea></label>
-<div class="buttons"><button id="ocrParse" data-t="ocrParse"></button><button id="ocrAdd" data-t="ocrAdd"></button></div>
-<p class="notice" data-t="ocrFormat"></p><div id="ocrRows"></div>
-<div class="buttons"><button id="ocrCommit" class="gold" data-t="ocrCommit" disabled></button></div>
-</section>
-<section id="resultsPanel">
-<div class="grid">
-<label><span data-t="filter"></span><select id="filter"></select></label>
-<label><span data-t="search"></span><input id="search" type="search"></label></div>
-<div id="board">
-<h2 id="boardTitle"></h2>
-<div class="stats">
-<div><b id="countTeams">0</b><small data-t="teams"></small></div>
-<div><b id="countRounds">0</b><small data-t="rounds"></small></div>
-<div><b id="countKills">0</b><small data-t="kills"></small></div></div>
-<div class="hero">
-<div><small data-t="leader"></small><strong id="leader">—</strong></div>
-<div><small data-t="topKills"></small><strong id="topKills">—</strong></div></div>
-<div class="scroll" id="table"></div>
-<footer>PUBG SCRIMS PRO • STANDINGS</footer></div>
-<details><summary data-t="design"></summary><div class="grid"><label><span data-t="posterTitle"></span><input id="posterTitle" maxlength="80"></label><label><span data-t="posterColor"></span><input id="posterColor" type="color"></label><label><span data-t="posterBg"></span><input id="posterBg" type="color"></label><label><span data-t="posterLogo"></span><input id="posterLogo" type="file" accept="image/png,image/jpeg,image/webp"></label></div><button id="posterClear" data-t="remove"></button></details><div class="buttons">
-<button id="image" class="gold" data-t="image"></button>
-<button id="copy" data-t="copy"></button>
-<button id="csv" data-t="csv"></button>
-<button id="print" data-t="print"></button></div>
-<div id="imagePanel" hidden>
-<p class="notice" data-t="imageHint"></p>
-<img id="imagePreview" alt="Standings image">
-<div class="buttons"><button id="imageShare" class="gold" data-t="imageShare"></button><button id="imageDownload" data-t="imageDownload"></button><button id="imageOpen" data-t="imageOpen"></button></div>
-</div><p id="imageStatus" role="status"></p>
-</section>
-<section id="analytics">
-<h2 data-t="analytics"></h2><small data-t="chartHint"></small>
-<div id="chart"></div>
-<div class="hero">
-<div><small data-t="avg"></small><strong id="average">0</strong></div>
-<div><small data-t="entries"></small><strong id="entryCount">0</strong></div></div>
-</section>
-<section>
-<h2 data-t="history"></h2>
-<div id="history"></div>
-<div class="buttons">
-<button id="clear" class="red" data-t="clear"></button></div>
-</section>
-<section>
-<h2 data-t="backup"></h2>
-<div class="buttons">
-<button id="backup" data-t="export"></button>
-<button id="restore" data-t="import"></button><input id="file" type="file" accept=".json,application/json" hidden></div>
-</section>
-<section id="sharePanel">
-<h2 data-t="shareApp"></h2><p class="notice" data-t="shareHint"></p>
-<div class="buttons"><button id="shareApp" class="gold" data-t="shareApp"></button><button id="copyLink" data-t="copyLink"></button></div>
-<h2 style="margin-top:18px" data-t="feedback"></h2><p class="notice" data-t="feedbackHint"></p>
-<label><span data-t="feedback"></span><textarea id="feedback" maxlength="1000"></textarea></label>
-<div class="buttons"><button id="feedbackCopy" data-t="feedbackCopy"></button><button id="feedbackShare" data-t="feedbackShare"></button></div><p id="shareStatus" role="status"></p>
-</section>
-<footer>Community tool • Not affiliated with PUBG MOBILE</footer>
-</main><script>
+<section id="pdf" hidden><div class="pagehead toolhead"><div><h2>ملفات PDF</h2><p>دمج واستخراج صفحات.</p></div><button class="star" data-fav="pdf" aria-label="المفضلة">☆</button></div><div class="panel"><label class="field"><span>اختر ملفاً أو أكثر (بالترتيب)</span><input type="file" id="pdfInput" accept="application/pdf,.pdf" multiple></label><div id="pdfList" class="empty"></div><div class="actions"><button id="mergePdf" class="primary">دمج PDF</button><button id="compactPdf" class="secondary">إعادة حفظ مضغوطة</button></div><label class="field"><span>الصفحات من الملف الأول (مثال: 1-3,5)</span><input id="pageRange" placeholder="1-3,5" dir="ltr"></label><button class="secondary" id="extractPdf">استخراج الصفحات</button><p class="notice">تحتاج المكتبة إلى الإنترنت أول مرة. إعادة الحفظ قد لا تقلل الحجم، والملفات المحمية بكلمة مرور غير مدعومة.</p><div id="pdfStatus" class="status" role="status"></div></div></section>
+<section id="book" hidden><div class="pagehead toolhead"><div><h2>صانع الملازم</h2><p>رتّب صور المحاضرات وحوّلها لملزمة واحدة.</p></div><button class="star" data-fav="book" aria-label="المفضلة">☆</button></div><div class="panel"><label class="field"><span>اسم الملزمة</span><input id="bookName" value="ملزمة لمّة" maxlength="70"></label><label class="field"><span>إضافة صور الصفحات</span><input id="bookInput" type="file" accept="image/*" multiple></label><label class="field"><span>حجم الصفحة</span><select id="bookSize"><option value="a4">A4</option><option value="image">حسب أبعاد الصورة</option></select></label><label><input id="bookNumbers" type="checkbox" checked style="width:auto"> ترقيم الصفحات</label><div id="bookList"></div><div class="actions"><button class="primary" id="makeBook">إنشاء PDF</button><button class="danger" id="clearBook">مسح الصفحات</button></div><div id="bookStatus" class="status" role="status"></div></div></section>
+<section id="ocr" hidden><div class="pagehead toolhead"><div><h2>الصورة إلى نص</h2><p>استخرج الكتابة العربية والإنجليزية.</p></div><button class="star" data-fav="ocr" aria-label="المفضلة">☆</button></div><div class="panel"><label class="field"><span>الصورة</span><input type="file" accept="image/*" id="ocrInput"></label><label class="field"><span>لغة النص</span><select id="ocrLang"><option value="ara+eng">عربي وإنجليزي</option><option value="ara">عربي</option><option value="eng">إنجليزي</option></select></label><button class="primary" id="runOcr">قراءة الصورة</button><div id="ocrStatus" class="status" role="status"></div><label class="field"><span>النص الناتج (قابل للتعديل)</span><textarea id="ocrText" placeholder="يظهر النص هنا"></textarea></label><div class="actions"><button class="secondary" id="copyOcr">نسخ النص</button><button class="secondary" id="saveOcr">حفظ TXT</button></div><p class="notice">تحتاج محرك القراءة وملفات اللغة إلى الإنترنت أول مرة. دقة الخط اليدوي والصور الرديئة محدودة، راجع النص قبل استخدامه.</p></div></section>
+<section id="design" hidden><div class="pagehead toolhead"><div><h2>استوديو المنشورات</h2><p>تصميم بطاقة مخصصة للقنوات والمنشورات.</p></div><button class="star" data-fav="design" aria-label="المفضلة">☆</button></div><div class="panel"><div class="fields"><label class="field"><span>المقاس</span><select id="designSize"><option value="1080,1080">مربع</option><option value="1080,1350">منشور عمودي</option><option value="1080,1920">ستوري</option><option value="1280,720">غلاف أفقي</option></select></label><label class="field"><span>القالب</span><select id="designTemplate"><option value="minimal">بسيط</option><option value="announcement">إعلان</option><option value="study">بطاقة دراسة</option></select></label><label class="field"><span>الخلفية</span><input id="designBg" type="color" value="#241d47"></label><label class="field"><span>لون النص</span><input id="designFg" type="color" value="#ffffff"></label></div><label class="field"><span>العنوان</span><input id="designTitle" value="عنوان منشورك" maxlength="90"></label><label class="field"><span>النص</span><textarea id="designBody" maxlength="360">اكتب التفاصيل هنا</textarea></label><label class="field"><span>صورة خلفية اختيارية</span><input type="file" accept="image/*" id="designInput"></label><button class="secondary mini" id="clearDesignImage">إزالة الخلفية المصوّرة</button><canvas id="designCanvas" width="1080" height="1080"></canvas><div class="actions"><button class="primary" id="saveDesign">حفظ PNG</button><button class="secondary" id="shareDesign">مشاركة الصورة</button></div><div class="status" id="designStatus" role="status"></div></div></section>
+<section id="qr" hidden><div class="pagehead toolhead"><div><h2>صانع QR</h2><p>حوّل نصاً أو رابطاً إلى رمز.</p></div><button class="star" data-fav="qr" aria-label="المفضلة">☆</button></div><div class="panel"><label class="field"><span>النص أو الرابط</span><textarea id="qrText" maxlength="500" placeholder="https://example.com" dir="auto"></textarea></label><button class="primary" id="makeQr">إنشاء الرمز</button><div id="qrView"></div><button class="secondary" id="saveQr">حفظ PNG</button><div class="status" id="qrStatus" role="status"></div><p class="notice">لا نرسل النص إلى مولّد QR خارجي. تحتاج المكتبة إلى الإنترنت أول مرة.</p></div></section>
+<section id="study" hidden><div class="pagehead"><h2>دراستي</h2><p>معدلك، جدولك، ومهامك بمكان واحد.</p></div><div class="panel"><h3>حاسبة المعدل</h3><p class="muted">معدل موزون حسب الدرجات والأوزان التي تحددها؛ مو معادلة وزارية خاصة.</p><div class="fields"><label class="field"><span>المادة</span><input id="subjectName" placeholder="الرياضيات" maxlength="60"></label><label class="field"><span>الدرجة من 100</span><input id="grade" type="number" min="0" max="100" value="90"></label><label class="field"><span>الوزن / الوحدات</span><input id="weight" type="number" min="0.01" max="100" step=".01" value="1"></label></div><button class="primary" id="addGrade">إضافة مادة</button><div id="gradeList"></div><div class="result">المعدل <div class="stat" id="average">—</div></div><div class="status" id="gradeStatus"></div></div><div class="panel"><h3>جدول الدراسة والامتحانات</h3><label class="field"><span>المهمة أو الامتحان</span><input id="taskName" maxlength="120" placeholder="مراجعة الفصل الأول"></label><div class="fields"><label class="field"><span>التاريخ</span><input id="taskDate" type="date"></label><label class="field"><span>الوقت (اختياري)</span><input id="taskTime" type="time"></label></div><button class="primary" id="addTask">إضافة للجدول</button><div id="taskList"></div><div class="status" id="taskStatus"></div><p class="notice">الجدول محفوظ على جهازك. تستطيع تنزيل موعد إلى التقويم، ولا توجد تنبيهات تلقائية من تليجرام.</p></div></section>
+<section id="text" hidden><div class="pagehead toolhead"><div><h2>أدوات النص والأسماء</h2><p>زخرفة، تنظيف، وعدّ الكلمات.</p></div><button class="star" data-fav="text" aria-label="المفضلة">☆</button></div><div class="panel"><label class="field"><span>اكتب النص</span><textarea id="textInput" maxlength="10000" placeholder="اكتب هنا"></textarea></label><div id="textCount" class="muted"></div><div class="actions"><button class="secondary" data-transform="clean">تنظيف الفراغات</button><button class="secondary" data-transform="upper">حروف كبيرة</button><button class="secondary" data-transform="lower">حروف صغيرة</button><button class="secondary" data-transform="dedupe">حذف الأسطر المكررة</button></div><label class="field"><span>النتيجة</span><textarea id="textOutput"></textarea></label><button class="primary" id="copyText">نسخ النتيجة</button><div id="decorList"></div><div id="textStatus" class="status"></div></div></section>
+<section id="games" hidden><div class="pagehead toolhead"><div><h2>حاسبة السكرمات</h2><p>ترتيب الفرق بناءً على المركز والقتلات.</p></div><button class="star" data-fav="games" aria-label="المفضلة">☆</button></div><div class="panel"><div class="fields"><label class="field"><span>الفريق</span><input id="teamName" maxlength="60"></label><label class="field"><span>الروم</span><input type="number" id="gameRound" min="1" max="100" value="1"></label><label class="field"><span>المركز</span><input type="number" id="rank" min="1" max="100" value="1"></label><label class="field"><span>القتلات</span><input type="number" id="kills" min="0" max="100" value="0"></label></div><label class="field"><span>نقاط المراكز بالترتيب (قابلة للتعديل)</span><input id="placements" value="10,6,5,4,3,2,1,1" dir="ltr"></label><label class="field"><span>نقطة لكل قتلة</span><input id="killPoints" type="number" min="0" max="100" step=".5" value="1"></label><button class="primary" id="addGame">حفظ النتيجة</button><div class="status" id="gameStatus"></div><div class="tablewrap"><table><thead><tr><th>#</th><th>الفريق</th><th>القتلات</th><th>النقاط</th></tr></thead><tbody id="gameTable"></tbody></table></div><div class="actions"><button class="secondary" id="gameCsv">تصدير CSV</button><button class="secondary" id="undoGame">حذف آخر إدخال</button></div><a id="fullScrims" href="scrims.html">فتح النسخة المتكاملة من السكرمات</a><p class="notice">هذه حاسبة محلية؛ الملف scrims.html موجود في الحزمة الكاملة.</p></div></section>
+<section id="files" hidden><div class="pagehead"><h2>مساحتي</h2><p>الملفات التي أنشأتها أثناء هذه الجلسة.</p></div><div class="panel"><div id="fileList"></div><p class="notice">نزّل ملفاتك قبل إغلاق التطبيق؛ الملفات نفسها غير محفوظة دائماً. سجل الاستخدام والدراسة يُحفظ محلياً إن سمح المتصفح.</p></div></section>
+<section id="settings" hidden><div class="pagehead"><h2>المزيد</h2><p>إعدادات لمّة وخصوصيتك.</p></div><div class="panel"><h3>الخصوصية</h3><p>الأدوات تعمل على جهازك. لا يوجد تسجيل دخول أو خادم تخزين أو إعلانات في هذه النسخة. بعض المكتبات وملفات اللغة تُحمّل من خدمات CDN عند الحاجة. لا ترفع ملفات حساسة إن كنت لا تثق بجهازك.</p><button class="secondary" id="exportData">نسخة احتياطية للإعدادات والجداول</button><label class="field"><span>استرجاع نسخة لمّة</span><input type="file" id="importData" accept="application/json,.json"></label><button class="danger" id="clearData">مسح بيانات لمّة المحلية</button><div class="status" id="settingsStatus"></div></div><div class="panel"><h3>اقتراحاتك</h3><label class="field"><span>شنو تحب نضيف؟</span><textarea id="feedback" maxlength="1000"></textarea></label><button class="secondary" id="copyFeedback">نسخ الاقتراح للمشاركة</button><p class="notice">لا يُرسل الاقتراح تلقائياً إلى أي جهة.</p><div class="status" id="feedbackStatus"></div></div></section>
+<div class="footer">LAMMA · V1 / أدوات محلية، بدون حساب</div>
+</main></div>
+<script>
 'use strict';
-const $ = id => document.getElementById(id), tg = window.Telegram?.WebApp;
-try {
-    tg?.ready();
-    tg?.expand();
+const $=id=>document.getElementById(id);
+const KEY='lamma.v1';
+const defaultState=()=>({theme:'dark',favorites:[],recent:[],grades:[],tasks:[],games:[],rules:{placements:'10,6,5,4,3,2,1,1',killPoints:1}});
+let state=defaultState();
+function validState(raw){
+  if(!raw||typeof raw!=='object') throw Error('النسخة غير صالحة');
+  const s=defaultState();
+  s.theme=raw.theme==='light'?'light':'dark';
+  s.favorites=Array.isArray(raw.favorites)?raw.favorites.filter(x=>typeof x==='string').slice(0,30):[];
+  s.recent=Array.isArray(raw.recent)?raw.recent.filter(x=>typeof x==='string').slice(0,12):[];
+  s.grades=Array.isArray(raw.grades)?raw.grades.filter(x=>x&&typeof x.name==='string'&&Number.isFinite(x.grade)&&x.grade>=0&&x.grade<=100&&Number.isFinite(x.weight)&&x.weight>0).slice(0,500):[];
+  s.tasks=Array.isArray(raw.tasks)?raw.tasks.filter(x=>x&&typeof x.name==='string'&&typeof x.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)).map(x=>({name:x.name.slice(0,120),date:x.date,time:/^\d{2}:\d{2}$/.test(x.time)?x.time:'',done:!!x.done})).slice(0,500):[];
+  s.games=Array.isArray(raw.games)?raw.games.filter(x=>x&&typeof x.name==='string'&&Number.isInteger(x.round)&&x.round>0&&Number.isInteger(x.rank)&&x.rank>0&&Number.isInteger(x.kills)&&x.kills>=0).slice(0,2000):[];
+  if(raw.rules&&typeof raw.rules.placements==='string'&&raw.rules.placements.split(',').every(x=>x.trim()!==''&&Number.isFinite(Number(x))&&Number(x)>=0)&&Number.isFinite(raw.rules.killPoints)&&raw.rules.killPoints>=0)s.rules=raw.rules;
+  return s;
 }
-catch (e) { }
-const ar = { title: 'حاسبة السكرمات PRO', subtitle: 'إدارة البطولات والرومات', events: 'البطولات', choose: 'اختيار البطولة', name: 'اسم البطولة', new: 'بطولة جديدة', delete: 'حذف البطولة', result: 'إدخال النتيجة', team: 'اسم الفريق', round: 'رقم الروم', rank: 'المركز', kills: 'القتلات', logo: 'شعار الفريق (اختياري)', add: 'إضافة النتيجة', edit: 'تعديل', remove: 'حذف', cancel: 'إلغاء التعديل', scoring: 'نظام النقاط المخصص', perKill: 'نقاط القتلة', save: 'حفظ', reset: 'الافتراضي', filter: 'عرض الرومات', search: 'بحث عن فريق', all: 'جميع الرومات', teams: 'الفرق', rounds: 'الرومات', placement: 'نقاط المركز', kp: 'نقاط القتلات', total: 'المجموع', wins: 'الفوز', image: 'حفظ صورة', copy: 'نسخ النتائج', csv: 'ملف CSV', history: 'سجل النتائج', clear: 'مسح النتائج', backup: 'النسخ الاحتياطي', export: 'تصدير البيانات', import: 'استيراد البيانات', empty: 'لا توجد نتائج', ok: 'تم الحفظ', error: 'تعذرت العملية', confirm: 'هل أنت متأكد؟', duplicate: 'توجد نتيجة لهذا الفريق في الروم. استبدالها؟', default: 'نتائج السكرم', copied: 'تم النسخ', loading: 'جاري إنشاء الصورة', bad: 'تحقق من البيانات', storage: 'تعذر الحفظ على الجهاز', restore: 'استبدال البيانات الحالية بالنسخة الاحتياطية؟' };
-const en = { title: 'Scrims Calculator PRO', subtitle: 'Tournament and match management', events: 'Tournaments', choose: 'Select tournament', name: 'Tournament name', new: 'New tournament', delete: 'Delete tournament', result: 'Enter result', team: 'Team name', round: 'Match number', rank: 'Placement', kills: 'Kills', logo: 'Team logo (optional)', add: 'Add result', edit: 'Edit', remove: 'Delete', cancel: 'Cancel edit', scoring: 'Custom scoring', perKill: 'Points per kill', save: 'Save', reset: 'Default', filter: 'Matches', search: 'Search team', all: 'All matches', teams: 'Teams', rounds: 'Matches', placement: 'Placement pts', kp: 'Kill pts', total: 'Total', wins: 'Wins', image: 'Save image', copy: 'Copy results', csv: 'CSV file', history: 'Match history', clear: 'Clear results', backup: 'Backup', export: 'Export data', import: 'Import data', empty: 'No results', ok: 'Saved', error: 'Action failed', confirm: 'Are you sure?', duplicate: 'Result already exists for this match. Replace it?', default: 'Scrim results', copied: 'Copied', loading: 'Creating image', bad: 'Check your data', storage: 'Local storage failed', restore: 'Replace current data with backup?' };
-Object.assign(ar, { leaderboard: 'الترتيب', analytics: 'تحليل الأداء', appearance: 'إعدادات الواجهة', theme: 'الثيم', gold: 'ذهبي', ice: 'أزرق جليدي', violet: 'بنفسجي', tie: 'حسم التعادل', tieKills: 'القتلات أولاً', tieWins: 'الفوز أولاً', tiePlace: 'نقاط المراكز أولاً', nextRound: 'الروم التالي', undo: 'تراجع عن آخر تغيير', leader: 'متصدر الترتيب', topKills: 'أعلى قتلات', chartHint: 'أفضل 5 فرق حسب النقاط', avg: 'متوسط النقاط لكل نتيجة', entries: 'النتائج المسجلة', print: 'طباعة', matches: 'لعب' });
-Object.assign(en, { leaderboard: 'Standings', analytics: 'Performance analytics', appearance: 'Appearance', theme: 'Theme', gold: 'Gold', ice: 'Ice blue', violet: 'Violet', tie: 'Tie breaker', tieKills: 'Kills first', tieWins: 'Wins first', tiePlace: 'Placement first', nextRound: 'Next match', undo: 'Undo last change', leader: 'Leader', topKills: 'Most kills', chartHint: 'Top 5 teams by points', avg: 'Average points per result', entries: 'Recorded results', print: 'Print', matches: 'Played' });
-const T = k => (state.lang === 'en' ? en : ar)[k], key = s => s.trim().toLowerCase(), uid = () => crypto.randomUUID?.() || Date.now().toString(36) + Math.random().toString(36).slice(2), pts = () => Array.from({ length: 25 }, (_, i) => [10, 6, 5, 4, 3, 2, 1, 1][i] || 0);
-const fresh = name => ({ id: uid(), name, points: pts(), perKill: 1, results: [], logos: Object.create(null), tie: "kills" }), valid = (x, a, b) => Number.isInteger(x) && x >= a && x <= b;
-function normalize(s) { if (!s || !Array.isArray(s.events) || !s.events.length)
-    throw Error('data'); const events = s.events.map(e => { if (typeof e.name !== 'string' || !Array.isArray(e.results) || !Array.isArray(e.points) || e.points.length !== 25 || !e.points.every(x => valid(x, 0, 1000)) || !valid(e.perKill, 0, 100))
-    throw Error('data'); const n = fresh(e.name.slice(0, 70)); n.id = typeof e.id === 'string' ? e.id : uid(); n.points = e.points; n.perKill = e.perKill; n.tie = ["kills", "wins", "placement"].includes(e.tie) ? e.tie : "kills"; const seen = new Set(); for (const r of e.results) {
-    if (typeof r.name !== 'string' || !r.name.trim() || !valid(r.round, 1, 100) || !valid(r.rank, 1, 25) || !valid(r.kills, 0, 99))
-        throw Error('data');
-    const k = JSON.stringify([key(r.name), r.round]);
-    if (seen.has(k))
-        throw Error('duplicate');
-    seen.add(k);
-    n.results.push({ id: uid(), name: r.name.slice(0, 45), round: r.round, rank: r.rank, kills: r.kills });
-} n.logos = Object.create(null); for (const [k, v] of Object.entries(e.logos || {})) {
-    if (typeof v === 'string' && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v) && v.length < 200000)
-        n.logos[k] = v;
-} return extraEvent(n,e); }); return { theme: ["gold", "ice", "violet"].includes(s.theme) ? s.theme : "gold", lang: s.lang === 'en' ? 'en' : 'ar', active: events.some(e => e.id === s.active) ? s.active : events[0].id, events }; }
-function load() { for (const k of ['scrims_pro_v7','scrims_pro_v5', 'scrims_pro_v4', 'scrims_pro_v3']) {
-    try {
-        const s = localStorage.getItem(k);
-        if (s)
-            return normalize(JSON.parse(s));
-    }
-    catch (e) { }
-} const e = fresh(ar.default); return { theme: 'gold', lang: 'ar', active: e.id, events: [e] }; }
-let state = load(), editing = null, filter = 'all';
-const current = () => state.events.find(e => e.id === state.active) || state.events[0];
-const msg = k => $('msg').textContent = T(k) || k;
-function save() { try {
-    localStorage.setItem('scrims_pro_v7', JSON.stringify(state));
-    return true;
+try{const saved=localStorage.getItem(KEY);if(saved)state=validState(JSON.parse(saved));}catch(e){console.warn('Local storage unavailable',e)}
+let current='home', files=[], book=[], source=null, rotation=0, ocrSource=null, designSource=null;
+const iconPaths={workspace:'M3 4h18v16H3z M3 16l5-5 4 4 3-3 6 6 M15 8h.01',pdf:'M6 3h8l4 4v14H6z M14 3v5h5 M9 13h6 M9 17h6',book:'M3 5c4-2 7-1 9 1 2-2 5-3 9-1v14c-4-2-7-1-9 1-2-2-5-3-9-1z M12 6v14',ocr:'M3 8V3h5 M16 3h5v5 M21 16v5h-5 M8 21H3v-5 M7 9h10 M7 13h10 M7 17h6',design:'M4 20l5-1L21 7l-4-4L5 15z M14 6l4 4 M4 20l1-5',qr:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h3v3h-3z M21 14v7h-7',study:'M2 9l10-5 10 5-10 5z M6 11v6c4 3 8 3 12 0v-6',text:'M4 5h16 M12 5v15 M8 20h8',games:'M7 7h10c3 0 5 4 5 8 0 3-2 4-4 2l-3-3H9l-3 3c-2 2-4 1-4-2 0-4 2-8 5-8z M6 10v4 M4 12h4 M17 10h.01 M20 13h.01'};
+const tools=[['workspace','مساحة الصور','قص، ضغط، تدوير وتحويل','صور jpg png webp'],['book','صانع الملازم','صور المحاضرات إلى PDF','طلاب صفحات ملفات'],['pdf','أدوات PDF','دمج واستخراج صفحات','ضغط تحويل ملفات'],['ocr','الصورة إلى نص','قراءة العربي والإنجليزي','ocr استخراج كتابة'],['design','استوديو المنشورات','صمّم بطاقة بطريقتك','تصميم قنوات صور'],['study','أدوات الدراسة','معدل وجدول امتحانات','طالب حساب درجات'],['qr','صانع QR','رابط أو نص إلى رمز','باركود qr'],['text','النص والزخرفة','تنظيف وزخرفة ونسخ','اسماء كلمات'],['games','حاسبة السكرمات','نقاط وترتيب الفرق','ببجي العاب']];
+function el(tag,cls,txt){const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x;}
+function btn(label,fn,cls='secondary mini'){const b=el('button',cls,label);b.type='button';b.onclick=fn;return b;}
+function msg(id,text,error=false){const e=$(id);e.textContent=text;e.classList.toggle('error',error);}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));return true;}catch(e){console.warn(e);return false;}}
+function remember(id){if(!tools.some(t=>t[0]===id))return;state.recent=[id,...state.recent.filter(x=>x!==id)].slice(0,8);save();}
+function go(id){if(!$(id)||$(id).tagName!=='SECTION')return;current=id;document.querySelectorAll('main > section').forEach(s=>s.hidden=s.id!==id);document.querySelectorAll('.nav button').forEach(b=>{if(b.dataset.go===id||(b.dataset.go==='tools'&&tools.some(t=>t[0]===id)&&id!=='study'))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});remember(id);if(id==='home')renderHome();if(id==='files')renderFiles();if(id==='design')renderDesign();window.scrollTo(0,0);}
+function renderGrid(target,items){const root=$(target);root.replaceChildren();for(const [id,title,desc] of items){const b=btn('',()=>go(id),'tile');const g=el('span','glyph');const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.7');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');const p=document.createElementNS(svg.namespaceURI,'path');p.setAttribute('d',iconPaths[id]);svg.append(p);g.append(svg);b.append(g,el('strong','',title),el('small','',desc));root.append(b);}if(!items.length)root.append(el('p','empty','ماكو أدوات مطابقة.'));}
+function renderHome(){const f=$('favHome'),r=$('recentHome');f.replaceChildren();r.replaceChildren();for(const id of state.favorites){const t=tools.find(x=>x[0]===id);if(t)f.append(btn(t[1],()=>go(id)));}if(!f.children.length)f.append(el('span','muted','اضغط ☆ داخل أي أداة حتى تثبّتها هنا.'));for(const id of state.recent){const t=tools.find(x=>x[0]===id);if(t){const row=el('div','listitem');row.append(el('div','',t[1]),btn('فتح',()=>go(id)));r.append(row);}}if(!r.children.length)r.append(el('div','empty','أدواتك الأخيرة راح تظهر هنا.'));}
+function renderStars(){document.querySelectorAll('[data-fav]').forEach(b=>{const yes=state.favorites.includes(b.dataset.fav);b.textContent=yes?'★':'☆';b.setAttribute('aria-pressed',String(yes));});}
+function applyTheme(){document.documentElement.dataset.theme=state.theme;}
+async function copy(text){if(!text)throw Error('ماكو نص للنسخ');try{await navigator.clipboard.writeText(text);}catch{const t=el('textarea');t.value=text;document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw Error('النسخ غير متاح؛ انسخ النص يدوياً.');}}
+function bind(id,fn,status){$(id).addEventListener('click',async()=>{const b=$(id);if(b.disabled)return;b.disabled=true;try{await fn();}catch(e){console.error(e);msg(status||'settingsStatus',e.message||'حدث خطأ، حاول مرة ثانية.',true);}finally{b.disabled=false;}});}
+const libraries={pdf:'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js',ocr:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js',qr:'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'};
+const loading={};
+function lib(name){const globals={pdf:'PDFLib',ocr:'Tesseract',qr:'QRCode'};if(window[globals[name]])return Promise.resolve(window[globals[name]]);if(!loading[name])loading[name]=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=libraries[name];let timer=setTimeout(()=>fail(),25000);function fail(){clearTimeout(timer);s.remove();delete loading[name];reject(Error('تعذر تحميل المكتبة. تحقق من الإنترنت وحاول مرة ثانية.'));}s.onload=()=>{clearTimeout(timer);if(window[globals[name]])resolve(window[globals[name]]);else fail();};s.onerror=fail;document.head.append(s);});return loading[name];}
+function safeName(name){return String(name||'lamma').replace(/[\\/:*?"<>|\x00-\x1f]/g,'_').slice(0,90)||'lamma';}
+function download(blob,name){const url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download=safeName(name);document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
+function output(blob,name){if(!blob||!blob.size)throw Error('تعذر إنشاء الملف');files.unshift({blob,name:safeName(name)});if(files.length>12)files.pop();download(blob,name);renderFiles();}
+function renderFiles(){const root=$('fileList');root.replaceChildren();for(const [i,f] of files.entries()){const row=el('div','listitem');const d=el('div');d.append(el('strong','',f.name),el('small','',` · ${Math.max(1,Math.round(f.blob.size/1024))} KB`));row.append(d,btn('تنزيل',()=>download(f.blob,f.name)),btn('مشاركة',async()=>{try{await shareFile(f.blob,f.name);}catch(e){alert(e.message);}}),btn('حذف',()=>{files.splice(i,1);renderFiles();},'danger mini'));root.append(row);}if(!files.length)root.append(el('div','empty','ما أنشأت ملفات بعد.'));}
+async function shareFile(blob,name){const f=new File([blob],safeName(name),{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});}else{download(blob,name);alert('المشاركة المباشرة غير متاحة هنا. نزّل الملف وشاركه يدوياً.');}}
+function canvasBlob(c,type='image/png',quality=.85){return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('تعذر إنشاء الصورة')),type,quality));}
+async function loadImage(file){if(!file)throw Error('اختار صورة أولاً');if(file.size>35*1024*1024)throw Error('الصورة أكبر من 35 MB');const url=URL.createObjectURL(file);try{const im=new Image();im.src=url;await im.decode();if(!im.naturalWidth||!im.naturalHeight)throw Error('صورة غير صالحة');return im;}finally{URL.revokeObjectURL(url);}}
+function drawImage(){if(!source)return;const c=$('imageCanvas'),ctx=c.getContext('2d'),w=source.naturalWidth,h=source.naturalHeight,swap=rotation%180!==0,rw=swap?h:w,rh=swap?w:h;let cw=rw,ch=rh;const ratio=Number($('imageCrop').value);if(ratio>0){if(rw/rh>ratio)cw=rh*ratio;else ch=rw/ratio;}let outW=Math.min(4096,Math.max(1,Math.round(Number($('imageWidth').value)||cw)));let outH=Math.max(1,Math.round(outW*ch/cw));if(outH>4096){outW=Math.max(1,Math.round(outW*4096/outH));outH=4096;}c.width=outW;c.height=outH;ctx.save();if($('imageFormat').value==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,outW,outH);}ctx.translate(outW/2,outH/2);ctx.scale(outW/cw,outH/ch);ctx.rotate(rotation*Math.PI/180);ctx.filter=$('imageFilter').value;ctx.drawImage(source,-w/2,-h/2);ctx.restore();c.classList.remove('hidden');msg('imageMeta',`الأصل: ${w} × ${h} | الناتج: ${outW} × ${outH}`);}
+function requireImage(){if(!source)throw Error('اختار صورة أولاً');drawImage();return $('imageCanvas');}
+function resetImage(){rotation=0;$('imageCrop').value='original';$('imageFilter').value='none';$('imageWidth').value=Math.min(4096,source?.naturalWidth||1080);drawImage();}
+$('imageInput').onchange=async()=>{try{source=await loadImage($('imageInput').files[0]);resetImage();msg('imageStatus','الصورة جاهزة.');}catch(e){msg('imageStatus',e.message,true);}};
+for(const id of ['imageWidth','imageCrop','imageFilter','imageFormat'])$(id).onchange=drawImage;
+$('imageQuality').oninput=()=>{$('qualityLabel').textContent=$('imageQuality').value+'%';};
+bind('rotate',()=>{requireImage();rotation=(rotation+90)%360;drawImage();},'imageStatus');
+bind('resetImage',()=>{requireImage();resetImage();},'imageStatus');
+bind('saveImage',async()=>{const c=requireImage(),type=$('imageFormat').value,b=await canvasBlob(c,type,Number($('imageQuality').value)/100);const ext=({'image/jpeg':'jpg','image/png':'png','image/webp':'webp'})[b.type]||'png';output(b,'lamma-image.'+ext);msg('imageStatus',`تم إنشاء الصورة: ${Math.round(b.size/1024)} KB. موجودة أيضاً في مساحتي.`);},'imageStatus');
+// Build a standard PDF from JPEG pages locally, without a network library.
+async function makeImagePdf(pages,a4=true,numbers=false){
+  if(!pages.length)throw Error('أضف صورة واحدة على الأقل');
+  const enc=new TextEncoder(),parts=[],offsets=[0];let length=0;
+  const push=x=>{const b=typeof x==='string'?enc.encode(x):x;parts.push(b);length+=b.byteLength;};
+  const object=(id,body)=>{offsets[id]=length;push(`${id} 0 obj\n`);for(const v of body)push(v);push('\nendobj\n');};
+  push('%PDF-1.4\n%LAMMA\n');
+  object(1,['<< /Type /Catalog /Pages 2 0 R >>']);
+  object(2,[`<< /Type /Pages /Count ${pages.length} /Kids [${pages.map((_,i)=>`${4+i*3} 0 R`).join(' ')}] >>`]);
+  object(3,['<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>']);
+  for(let i=0;i<pages.length;i++){
+    const im=await loadImage(pages[i].blob),c=el('canvas');const scale=Math.min(1,1800/Math.max(im.naturalWidth,im.naturalHeight));c.width=Math.max(1,Math.round(im.naturalWidth*scale));c.height=Math.max(1,Math.round(im.naturalHeight*scale));const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);const jpeg=new Uint8Array(await (await canvasBlob(c,'image/jpeg',.84)).arrayBuffer());
+    const w=a4?595.28:Math.max(72,Math.min(1440,c.width*.75)),h=a4?841.89:Math.max(72,Math.min(2000,w*c.height/c.width));const margin=a4?18:0,bottom=numbers?22:margin;const fit=Math.min((w-2*margin)/c.width,(h-margin-bottom)/c.height),iw=c.width*fit,ih=c.height*fit,x=(w-iw)/2,y=bottom+(h-margin-bottom-ih)/2;const p=4+i*3,imId=p+1,ct=p+2;
+    object(p,[`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${w.toFixed(2)} ${h.toFixed(2)}] /Resources << /XObject << /Im ${imId} 0 R >> /Font << /F1 3 0 R >> >> /Contents ${ct} 0 R >>`]);
+    object(imId,[`<< /Type /XObject /Subtype /Image /Width ${c.width} /Height ${c.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`,jpeg,'\nendstream']);
+    const content=`q ${iw.toFixed(2)} 0 0 ${ih.toFixed(2)} ${x.toFixed(2)} ${y.toFixed(2)} cm /Im Do Q\n`+(numbers?`BT /F1 10 Tf ${(w/2-5).toFixed(2)} 8 Td (${i+1}) Tj ET\n`:'');
+    object(ct,[`<< /Length ${enc.encode(content).length} >>\nstream\n`,content,'endstream']);c.width=c.height=1;
+  }
+  const xref=length;push(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);for(let i=1;i<offsets.length;i++)push(`${String(offsets[i]).padStart(10,'0')} 00000 n \n`);push(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);return new Blob(parts,{type:'application/pdf'});
 }
-catch (e) {
-    msg('storage');
-    return false;
-} }
-function el(tag, text, cls) { const n = document.createElement(tag); if (text !== undefined)
-    n.textContent = text; if (cls)
-    n.className = cls; return n; }
-function opt(v, t) { const n = el('option', t); n.value = v; return n; }
-function scores(rows) { const e = current(), m = new Map(); for (const r of rows) {
-    const k = key(r.name);
-    if (!m.has(k))
-        m.set(k, { k, name: r.name, p: 0, kills: 0, kp: 0, wins: 0, total: 0, matches: 0 });
-    const x = m.get(k);
-    x.p += e.points[r.rank - 1];
-    x.kills += r.kills;
-    x.kp += r.kills * e.perKill;
-    x.wins += Number(r.rank === 1);
-    x.matches++;
-    x.total = x.p + x.kp;
-} return [...m.values()].sort((a, b) => b.total - a.total || (e.tie === "wins" ? b.wins - a.wins : e.tie === "placement" ? b.p - a.p : b.kills - a.kills) || b.kills - a.kills || b.wins - a.wins || b.p - a.p || a.name.localeCompare(b.name)); }
-function rows() { return current().results.filter(r => filter === 'all' || String(r.round) === filter); }
-function standings() { return scores(rows()).map((x, i) => ({ ...x, pos: i + 1 })).filter(x => x.k.includes(key($('search').value))); }
-function resetForm() { editing = null; $('team').value = ''; $('rank').value = ''; $('kills').value = 0; $('logo').value = ''; $('cancel').hidden = true; $('add').textContent = T('add'); }
-function render() { document.body.dataset.theme = state.theme || "gold"; $("theme").value = state.theme || "gold"; $("tie").value = current().tie || "kills"; document.documentElement.lang = state.lang; document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr'; document.querySelectorAll('[data-t]').forEach(n => n.textContent = T(n.dataset.t)); $('lang').textContent = state.lang === 'ar' ? 'EN' : 'عربي'; $('add').textContent = T(editing ? 'save' : 'add'); const e = current(); $('events').replaceChildren(...state.events.map(x => opt(x.id, x.name))); $('events').value = e.id; $('name').value = e.name; $('points').replaceChildren(...e.points.map((p, i) => { const l = el('label', `${T('rank')} ${i + 1}`), n = el('input'); n.type = 'number'; n.min = 0; n.max = 1000; n.value = p; l.append(n); return l; })); $('perKill').value = e.perKill; renderBoard(); }
-function renderBoard() { const e = current(), rounds = [...new Set(e.results.filter(r=>scope7(r,e)).map(r => r.round))].sort((a, b) => a - b); if (filter !== 'all' && !rounds.includes(+filter))
-    filter = 'all'; $('filter').replaceChildren(opt('all', T('all')), ...rounds.map(n => opt(n, n))); $('filter').value = filter; const rr = rows(), list = standings(); renderAnalytics(rr); $('boardTitle').textContent = e.name + (filter === 'all' ? '' : ' • ' + T('round') + ' ' + filter); $('countTeams').textContent = scores(rr).length; $('countRounds').textContent = new Set(rr.map(r => r.round)).size; $('countKills').textContent = rr.reduce((a, r) => a + r.kills, 0); $('teams').replaceChildren(...scores(e.results).map(x => opt(x.name, x.name))); const area = $('table'); area.replaceChildren(); if (!list.length)
-    area.append(el('p', T('empty')));
-else {
-    const tb = el('table'), head = tb.createTHead().insertRow();
-    ['#', T('team'), T('matches'), T('wins'), T('placement'), T('kills'), T('kp'), T('total')].forEach(t => head.append(el('th', t)));
-    const body = tb.createTBody();
-    for (const x of list) {
-        const r = body.insertRow();
-        r.insertCell().append(el('span', x.pos, 'rank r' + x.pos));
-        const w = el('div', undefined, 'team');
-        const logo = e.logos[x.k];
-        if (typeof logo === 'string') {
-            const im = el('img');
-            im.src = logo;
-            im.alt = '';
-            w.append(im);
-        }
-        w.append(el('strong', x.name));
-        r.insertCell().append(w);
-        for (const v of [x.matches, x.wins, x.p, x.kills, x.kp, x.total])
-            r.insertCell().textContent = v;
-    }
-    area.append(tb);
-} for (const k of ['image', 'copy', 'csv'])
-    $(k).disabled = !list.length; const h = $('history'); h.replaceChildren(); const history = [...rr].filter(r => key(r.name).includes(key($('search').value))).sort((a, b) => b.round - a.round || a.rank - b.rank); if (!history.length)
-    h.append(el('p', T('empty'))); for (const r of history) {
-    const item = el('div', undefined, 'item'), info = el('div'), actions = el('div');
-    info.append(el('strong', r.name), el('small', `${T('round')} ${r.round} | #${r.rank} | ${T('kills')}: ${r.kills}`));
-    const b = el('button', T('edit')), d = el('button', T('remove'), 'red');
-    b.onclick = () => { editing = r.id; $('team').value = r.name; $('round').value = r.round; $('rank').value = r.rank; $('kills').value = r.kills; $('logo').value = ''; $('cancel').hidden = false; $('add').textContent = T('save'); $('form').scrollIntoView({ behavior: 'smooth' }); };
-    d.onclick = () => { if (confirm(T('confirm'))) {
-        remember();
-        e.results = e.results.filter(x => x.id !== r.id);
-        if (editing === r.id)
-            resetForm();
-        save();
-        renderBoard();
-    } };
-    actions.append(b, d);
-    item.append(info, actions);
-    h.append(item);
-} }
-async function readLogo(file) { if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || file.size > 8000000)
-    throw Error('file'); const url = URL.createObjectURL(file); try {
-    const im = new Image();
-    im.src = url;
-    await im.decode();
-    const c = document.createElement('canvas');
-    c.width = c.height = 96;
-    const s = Math.min(96 / im.width, 96 / im.height);
-    c.getContext('2d').drawImage(im, (96 - im.width * s) / 2, (96 - im.height * s) / 2, im.width * s, im.height * s);
-    return c.toDataURL('image/png');
-}
-finally {
-    URL.revokeObjectURL(url);
-} }
-$('form').onsubmit = async (ev) => { ev.preventDefault(); const e = current(), id = editing, name = $('team').value.trim(), round = +$('round').value, rank = +$('rank').value, kills = +$('kills').value; if (!name || !valid(round, 1, 100) || !valid(rank, 1, 25) || !valid(kills, 0, 99))
-    return msg('bad'); if(e.results.some(r=>r.id!==id&&r.round===round&&r.rank===rank&&key(r.name)!==key(name)))return msg(state.lang==='ar'?'هذا المركز مسجل لفريق آخر':'Placement already belongs to another team'); const dup = e.results.find(r => r.id !== id && r.round === round && key(r.name) === key(name)); if (dup && !confirm(T('duplicate')))
-    return; $('add').disabled = true; try {
-    const f = $('logo').files[0], logo = f ? await readLogo(f) : null;
-    if (e !== current() || id !== editing)
-        return;
-    remember();
-    if (logo)
-        Object.defineProperty(e.logos, key(name), { value: logo, writable: true, enumerable: true, configurable: true });
-    e.results = e.results.filter(r => r.id !== id && r.id !== dup?.id);
-    e.results.push({ id: id || dup?.id || uid(), name, round, rank, kills });
-    resetForm();
-    if (save())
-        msg('ok');
-    renderBoard();
-    try {
-        tg?.HapticFeedback?.impactOccurred('light');
-    }
-    catch (e) { }
-}
-catch (e) {
-    msg('error');
-}
-finally {
-    $('add').disabled = false;
-} };
-$('cancel').onclick = resetForm;
-$('lang').onclick = () => { state.lang = state.lang === 'ar' ? 'en' : 'ar'; save(); render(); };
-function switchTo(id) { if(state.active!==id){stopAuto();$('publicLink').hidden=$('copyPublic').hidden=true;}state.active = id; filter = 'all'; $('search').value = ''; resetForm(); save(); render(); }
-$('events').onchange = () => switchTo($('events').value);
-$('new').onclick = () => { const e = fresh(T('new')); state.events.push(e); switchTo(e.id); $('name').focus(); };
-$('delEvent').onclick = () => { if (confirm(T('confirm'))) {
-    remember();
-    state.events = state.events.filter(e => e.id !== current().id);
-    if (!state.events.length)
-        state.events.push(fresh(T('default')));
-    switchTo(state.events[0].id);
-} };
-$('name').oninput = () => { current().name = $('name').value.trim() || T('default'); $('events').selectedOptions[0].textContent = current().name; save(); renderBoard(); };
-$('filter').onchange = () => { filter = $('filter').value; renderBoard(); };
-$('search').oninput = renderBoard;
-$('savePoints').onclick = () => { const ns = [...$('points').querySelectorAll('input')], pk = $('perKill'); if (ns.some(n => n.value === '' || !valid(+n.value, 0, 1000)) || pk.value === '' || !valid(+pk.value, 0, 100))
-    return msg('bad'); remember(); current().points = ns.map(n => +n.value); current().perKill = +pk.value; if (save())
-    msg('ok'); renderBoard(); };
-$('resetPoints').onclick = () => { remember(); current().points = pts(); current().perKill = 1; save(); render(); };
-$('clear').onclick = () => { if (confirm(T('confirm'))) {
-    remember();
-    current().results = [];
-    current().logos = Object.create(null);
-    resetForm();
-    save();
-    renderBoard();
-} };
-function download(blob, name) { const url = URL.createObjectURL(blob), a = el('a'); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000); }
-$('copy').onclick = async () => { const text = $('boardTitle').textContent + '\n' + standings().map(x => `${x.pos}. ${x.name} — ${x.total} (${x.kills} ${T('kills')})`).join('\n'); try {
-    await navigator.clipboard.writeText(text);
-    msg('copied');
-}
-catch (e) {
-    prompt(T('copy'), text);
-} };
-const cell = v => '"' + String(v).replace(/^[\s]*[=+\-@]/, "'$&").replace(/"/g, '""') + '"';
-$('csv').onclick = () => { const data = [['#', T('team'), T('matches'), T('wins'), T('placement'), T('kills'), T('kp'), T('penalty'), T('total')], ...standings().map(x => [x.pos, x.name, x.matches, x.wins, x.p, x.kills, x.kp, x.penalty||0, x.total])].map(r => r.map(cell).join(',')).join('\r\n'); download(new Blob(['\ufeff', data], { type: 'text/csv;charset=utf-8' }), 'standings.csv'); };
-$('backup').onclick = () => download(new Blob([JSON.stringify(state)], { type: 'application/json' }), 'scrims-backup.json');
-$('restore').onclick = () => $('file').click();
-$('file').onchange = async () => { const f = $('file').files[0]; try {
-    if (!f)
-        return;
-    if (f.size > 10000000)
-        throw Error('size');
-    const next = normalize(JSON.parse(await f.text()));
-    if (confirm(T('restore'))) {
-        remember();
-        state = next;
-        switchTo(next.active);
-    }
-}
-catch (e) {
-    msg('bad');
-}
-finally {
-    $('file').value = '';
-} };
-let previous = null;
-function remember() { previous = JSON.stringify(state); $('undo').disabled = false; }
-$('undo').onclick = () => {
-    if (!previous)
-        return;
-    state = normalize(JSON.parse(previous));
-    previous = null;
-    $('undo').disabled = true;
-    switchTo(state.active);
-    msg('ok');
-};
-$('theme').onchange = () => { state.theme = $('theme').value; document.body.dataset.theme = state.theme; save(); };
-$('tie').onchange = () => { remember(); current().tie = $('tie').value; save(); renderBoard(); };
-$('nextRound').onclick = () => { resetForm(); $('round').value = Math.min(100, Math.max(0, ...current().results.map(r => r.round)) + 1); $('team').focus(); };
-$('print').onclick = () => window.print();
-function renderAnalytics(rr) {
-    const ranking = scores(rr), best = ranking[0], frag = [...ranking].sort((a, b) => b.kills - a.kills || b.total - a.total)[0];
-    $('leader').textContent = best ? `${best.name} · ${best.total}` : '—';
-    $('topKills').textContent = frag ? `${frag.name} · ${frag.kills}` : '—';
-    $('entryCount').textContent = rr.length;
-    $('average').textContent = rr.length ? (ranking.reduce((s, x) => s + x.total, 0) / rr.length).toFixed(1) : '0';
-    const chart = $('chart');
-    chart.replaceChildren();
-    if (!ranking.length) {
-        chart.append(el('p', T('empty')));
-        return;
-    }
-    const max = Math.max(1, ...ranking.map(x => x.total));
-    for (const x of ranking.slice(0, 5)) {
-        const row = el('div', undefined, 'chart-row'), track = el('div', undefined, 'track'), fill = el('div', undefined, 'fill');
-        fill.style.width = (100 * x.total / max) + '%';
-        track.append(fill);
-        row.append(el('span', x.name), track, el('span', x.total));
-        chart.append(row);
-    }
-}
-/* V6 features */
-Object.assign(ar, {
-    ocr:'استيراد من سكرين شوت',ocrHint:'اختر صورة نتائج فقط، واقرأ النص على جهازك. راجع كل اسم ومركز وعدد قتلات قبل الحفظ.',ocrFile:'صورة النتائج',ocrLanguage:'لغة الصورة',ocrRun:'قراءة الصورة',ocrText:'النص المستخرج (قابل للتعديل)',ocrParse:'تحويل النص إلى صفوف',ocrAdd:'إضافة صف يدوي',ocrFormat:'الصيغة المقترحة لكل سطر: المركز ثم اسم الفريق ثم القتلات. الصور ذات الأعمدة الإضافية تحتاج مراجعة يدوية.',ocrCommit:'اعتماد النتائج المراجعة',ocrReady:'راجع الصفوف قبل الاعتماد',ocrNone:'لم أتعرف على صفوف واضحة؛ أضفها يدوياً أو عدّل النص.',ocrFailed:'تعذرت قراءة الصورة. تحقق من الاتصال أو أدخل النتائج يدوياً.',ocrReplace:'سيتم استبدال النتائج المتعارضة بالأسماء أو المراكز في هذا الروم. متابعة؟',ocrSaved:'تم اعتماد النتائج',ocrReview:'تحقق من الأسماء والأرقام والتكرار في الصفوف.',imageHint:'اضغط مشاركة أو تنزيل. إذا منع تليجرام التنزيل، جرّب فتح الصورة أو افتح التطبيق بالمتصفح.',imageShare:'مشاركة الصورة',imageDownload:'تنزيل PNG',imageOpen:'فتح الصورة',imageReady:'الصورة جاهزة. اختر طريقة حفظها.',imageFailed:'تعذر إنشاء أو فتح الصورة',imageDownloadNote:'تم طلب التنزيل؛ تحقق من ملفات جهازك.',imageUnsupported:'المشاركة المباشرة غير مدعومة؛ جرّب التنزيل أو فتح الصورة.',shareApp:'مشاركة التطبيق',shareHint:'شارك الرابط مع منظمي البطولات أو في الكروبات التي تسمح بالنشر.',copyLink:'نسخ الرابط',feedback:'اقتراح أو ملاحظة',feedbackHint:'اكتب اقتراحك ثم انسخه أو شاركه مع مدير التطبيق بنفسك. لا يتم إرساله تلقائياً.',feedbackCopy:'نسخ الملاحظة',feedbackShare:'مشاركة الملاحظة',shared:'تم طلب المشاركة',shareFailed:'المشاركة غير متاحة، جرّب النسخ.'
-});
-Object.assign(en, {
-    ocr:'Import screenshot',ocrHint:'Choose a results screenshot only. Text recognition runs on your device. Review every team, placement and kill count before saving.',ocrFile:'Results screenshot',ocrLanguage:'Screenshot language',ocrRun:'Read screenshot',ocrText:'Recognized text (editable)',ocrParse:'Convert text to rows',ocrAdd:'Add manual row',ocrFormat:'Suggested line format: rank, team name, kills. Images with extra columns require manual review.',ocrCommit:'Approve reviewed results',ocrReady:'Review rows before approving',ocrNone:'No clear rows found. Edit the text or add rows manually.',ocrFailed:'Could not read screenshot. Check connection or enter results manually.',ocrReplace:'Existing results with matching teams or placements in this match will be replaced. Continue?',ocrSaved:'Results approved',ocrReview:'Check names, numbers and duplicate rows.',imageHint:'Share or download the PNG. If Telegram blocks downloads, try opening the image or the app in your browser.',imageShare:'Share image',imageDownload:'Download PNG',imageOpen:'Open image',imageReady:'Image ready. Choose how to save it.',imageFailed:'Could not create or open image',imageDownloadNote:'Download requested. Check your device files.',imageUnsupported:'Direct sharing unavailable. Try download or open image.',shareApp:'Share app',shareHint:'Share the link with tournament organizers or in groups that allow promotion.',copyLink:'Copy link',feedback:'Suggestion or feedback',feedbackHint:'Write a suggestion and copy or share it with the app manager yourself. Nothing is sent automatically.',feedbackCopy:'Copy feedback',feedbackShare:'Share feedback',shared:'Share requested',shareFailed:'Sharing unavailable. Try copying.'
-});
-// Draw a real PNG without a screenshot library or clipped HTML tables.
-let exportBlob = null, exportUrl = null;
-const status = (id,k) => $(id).textContent = T(k) || k;
-function fitText(ctx, text, width) {
-    text = String(text);
-    if (ctx.measureText(text).width <= width) return text;
-    const chars = Array.from(text);
-    while (chars.length && ctx.measureText(chars.join('')+'…').width > width) chars.pop();
-    return chars.join('')+'…';
-}
-async function standingsCanvas(list, title, logos, accent, language) {
-    const dict = language === 'ar' ? ar : en;
-    const rtl = language === 'ar';
-    const c = document.createElement('canvas');
-    c.width = 1200;
-    c.height = 250 + 56 * list.length;
-    const ctx = c.getContext('2d');
-    if (!ctx) throw Error('canvas');
-    const poster=ensure7(current()).poster;ctx.fillStyle=poster.bg;ctx.fillRect(0,0,c.width,c.height);
-    ctx.fillStyle=accent;ctx.fillRect(0,0,c.width,9);
-    ctx.textAlign=rtl?'right':'left';ctx.direction=rtl?'rtl':'ltr';
-    ctx.fillStyle='#f8fafc';ctx.font='bold 38px system-ui, sans-serif';
-    ctx.fillText(fitText(ctx,poster.title||title,poster.logo?970:1110),rtl?1155:45,72);
-    if(poster.logo){try{const logo=new Image();logo.src=poster.logo;await logo.decode();ctx.drawImage(logo,rtl?45:1065,25,90,90);}catch(e){}}
-    ctx.fillStyle=accent;ctx.font='bold 23px system-ui, sans-serif';
-    ctx.fillText('PUBG SCRIMS PRO • V7',rtl?1155:45,112);
-    const widths=[60,265,95,90,125,90,120,110,105];
-    let offset=50;const centers=widths.map(w=>{const x=offset+w/2;offset+=w;return rtl?1200-x:x;});
-    const headers=['#',dict.team,dict.matches,dict.wins,dict.placement,dict.kills,dict.kp,dict.penalty,dict.total];
-    ctx.textAlign='center';ctx.font='bold 19px system-ui, sans-serif';ctx.fillStyle='#aab8ce';
-    headers.forEach((v,i)=>ctx.fillText(fitText(ctx,v,widths[i]-12),centers[i],161));
-    for(let i=0;i<list.length;i++){
-        const r=list[i],y=181+i*56;
-        ctx.fillStyle=i%2?'#19263a':'#152134';ctx.fillRect(30,y,1140,52);
-        ctx.font='bold 23px system-ui, sans-serif';
-        const values=[r.pos,r.name,r.matches,r.wins,r.p,r.kills,r.kp,r.penalty||0,r.total];
-        values.forEach((v,j)=>{
-            ctx.fillStyle=j===8||j===0?accent:'#f1f5f9';
-            ctx.fillText(fitText(ctx,v,widths[j]-(j===1&&logos[r.k]?62:12)),centers[j]+(j===1&&logos[r.k]?(rtl?-20:20):0),y+34);
-        });
-        if(logos[r.k]){
-            try{const im=new Image();im.src=logos[r.k];await im.decode();ctx.drawImage(im,centers[1]+(rtl?96:-127),y+9,34,34);}catch(e){}
-        }
-    }
-    ctx.fillStyle='#aab8ce';ctx.font='18px system-ui, sans-serif';ctx.fillText('PUBG SCRIMS PRO',600,c.height-22);
-    return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('png')),'image/png'));
-}
-$('image').onclick=async()=>{
-    const button=$('image'),list=standings();if(!list.length)return;
-    button.disabled=true;status('imageStatus','loading');
-    try{
-        const accent=ensure7(current()).poster.accent;
-        const blob=await standingsCanvas(list,$('boardTitle').textContent,{...current().logos},accent,state.lang);
-        if(exportUrl)URL.revokeObjectURL(exportUrl);
-        exportBlob=blob;exportUrl=URL.createObjectURL(blob);
-        $('imagePreview').src=exportUrl;$('imagePanel').hidden=false;
-        status('imageStatus','imageReady');
-        $('imagePanel').scrollIntoView({behavior:'smooth',block:'nearest'});
-    }catch(e){status('imageStatus','imageFailed');}
-    finally{button.disabled=!standings().length;}
-};
-$('imageDownload').onclick=()=>{if(exportBlob){download(exportBlob,'pubg-standings.png');status('imageStatus','imageDownloadNote');}};
-$('imageOpen').onclick=()=>{if(exportUrl){const a=el('a');a.href=exportUrl;a.target='_blank';a.rel='noopener noreferrer';document.body.append(a);a.click();a.remove();}};
-$('imageShare').onclick=async()=>{
-    if(!exportBlob)return;
-    try{
-        const file=new File([exportBlob],'pubg-standings.png',{type:'image/png'});
-        if(!navigator.canShare?.({files:[file]}))return status('imageStatus','imageUnsupported');
-        await navigator.share({files:[file]});status('imageStatus','shared');
-    }catch(e){if(e.name!=='AbortError')status('imageStatus','imageUnsupported');}
-};
-// Load OCR only when requested, keeping normal scoring fast.
-let ocrLoader=null, ocrUrl=null, ocrBusy=false;
-function loadOCR(){
-    if(window.Tesseract)return Promise.resolve();
-    if(!ocrLoader)ocrLoader=new Promise((resolve,reject)=>{
-        const script=document.createElement('script');
-        script.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
-        script.onload=resolve;script.onerror=()=>{ocrLoader=null;script.remove();reject(Error('OCR'));};
-        document.head.append(script);
-    });
-    return ocrLoader;
-}
-$('ocrFile').onchange=()=>{
-    if(ocrUrl)URL.revokeObjectURL(ocrUrl);
-    const f=$('ocrFile').files[0];ocrUrl=null;$('ocrPreview').hidden=true;
-    if(f&&/^image\/(png|jpeg|webp)$/.test(f.type)&&f.size<=12000000){
-        ocrUrl=URL.createObjectURL(f);$('ocrPreview').src=ocrUrl;$('ocrPreview').hidden=false;
-    }else if(f)status('ocrStatus','bad');
-};
-function digits(s){return s.replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)-(c<='٩'?1632:1776)));}
-function parseOCR(text){
-    const result=[];
-    for(const line of digits(text).split(/\r?\n/)){
-        const m=line.trim().match(/^#?\s*(\d{1,2})[.)\s|:-]+(.+?)[\s|:]+(\d{1,2})\s*$/u);
-        if(!m)continue;
-        const rank=+m[1],name=m[2].trim(),kills=+m[3];
-        if(valid(rank,1,25)&&valid(kills,0,99)&&name&&name.length<=45)result.push({rank,name,kills});
-    }
-    return result.slice(0,25);
-}
-let ocrTable=null;
-function appendOCRRow(row={name:'',rank:'',kills:''}){
-    if(!ocrTable){
-        ocrTable=el('table');const head=ocrTable.createTHead().insertRow();
-        ['rank','team','kills','remove'].forEach(k=>head.append(el('th',T(k))));
-        ocrTable.createTBody();$('ocrRows').replaceChildren(ocrTable);
-    }
-    if(ocrTable.tBodies[0].rows.length>=25)return;
-    const tr=ocrTable.tBodies[0].insertRow();
-    for(const k of ['rank','name','kills']){
-        const field=el('input');field.dataset.field=k;field.type=k==='name'?'text':'number';
-        field.value=row[k];field.setAttribute('aria-label',T(k==='name'?'team':k));
-        if(k==='name')field.maxLength=45;else{field.min=k==='rank'?1:0;field.max=k==='rank'?25:99;}
-        tr.insertCell().append(field);
-    }
-    const b=el('button','×','red');b.setAttribute('aria-label',T('remove'));b.onclick=()=>{tr.remove();$('ocrCommit').disabled=!ocrTable.tBodies[0].rows.length;};tr.insertCell().append(b);
-    $('ocrCommit').disabled=false;
-}
-function parseToTable(){
-    const list=parseOCR($('ocrText').value);
-    ocrTable=null;$('ocrRows').replaceChildren();$('ocrCommit').disabled=true;
-    list.forEach(appendOCRRow);status('ocrStatus',list.length?'ocrReady':'ocrNone');
-}
-$('ocrParse').onclick=parseToTable;
-$('ocrAdd').onclick=()=>appendOCRRow();
-$('ocrRun').onclick=async()=>{
-    const file=$('ocrFile').files[0];
-    if(!file||!ocrUrl||ocrBusy)return status('ocrStatus','bad');
-    ocrBusy=true;$('ocrRun').disabled=true;$('ocrFile').disabled=true;$('ocrProgress').hidden=false;$('ocrProgress').value=0;
-    let worker;
-    try{
-        status('ocrStatus',state.lang==='ar'?'جاري قراءة الصورة…':'Reading screenshot…');await loadOCR();
-        worker=await Tesseract.createWorker($('ocrLanguage').value.split('+'),1,{logger:m=>{if(m.status==='recognizing text')$('ocrProgress').value=Math.round(m.progress*100);}});
-        const result=await worker.recognize(file);$('ocrText').value=result.data.text;parseToTable();
-    }catch(e){status('ocrStatus','ocrFailed');}
-    finally{if(worker)try{await worker.terminate();}catch(e){}ocrBusy=false;$('ocrRun').disabled=false;$('ocrFile').disabled=false;$('ocrProgress').hidden=true;}
-};
-$('ocrCommit').onclick=()=>{
-    const round=+$('ocrRound').value,e=current(),seen=new Set(),ranks=new Set(),list=[];
-    if(!valid(round,1,100)||!ocrTable)return status('ocrStatus','ocrReview');
-    for(const tr of ocrTable.tBodies[0].rows){
-        const v=k=>tr.querySelector('[data-field="'+k+'"]').value.trim();
-        const name=v('name'),rank=+v('rank'),kills=+v('kills');
-        if(!name||!v('kills')||!valid(rank,1,25)||!valid(kills,0,99)||seen.has(key(name))||ranks.has(rank))return status('ocrStatus','ocrReview');
-        seen.add(key(name));ranks.add(rank);list.push({id:uid(),name,rank,kills,round});
-    }
-    if(!list.length)return status('ocrStatus','ocrReview');
-    const conflicts=e.results.filter(r=>r.round===round&&(seen.has(key(r.name))||ranks.has(r.rank)));
-    if(conflicts.length&&!confirm(T('ocrReplace')))return;
-    remember();e.results=e.results.filter(r=>!conflicts.includes(r));e.results.push(...list);
-    if(save())status('ocrStatus','ocrSaved');else status('ocrStatus','storage');
-    resetForm();renderBoard();ocrTable=null;$('ocrRows').replaceChildren();$('ocrCommit').disabled=true;
-};
-// User-initiated sharing; no automatic posting or collection of feedback.
-const APP_LINK='https://t.me/Abbas192983rBot/pubg_scrims';
-async function copyText(text){try{await navigator.clipboard.writeText(text);status('shareStatus','copied');}catch(e){prompt(T('copy'),text);}}
-$('copyLink').onclick=()=>copyText(APP_LINK);
-$('shareApp').onclick=async()=>{
-    const text=state.lang==='ar'?'حاسبة نقاط السكرمات والبطولات':'Scrims tournament scoring calculator';
-    try{
-        const url='https://t.me/share/url?url='+encodeURIComponent(APP_LINK)+'&text='+encodeURIComponent(text);
-        if(tg?.initData&&tg.openTelegramLink)tg.openTelegramLink(url);
-        else if(navigator.share)await navigator.share({text,url:APP_LINK});
-        else window.open(url,'_blank','noopener,noreferrer');
-    }catch(e){if(e.name!=='AbortError')status('shareStatus','shareFailed');}
-};
-$('feedbackCopy').onclick=()=>{const text=$('feedback').value.trim();if(text)copyText(text);};
-$('feedbackShare').onclick=async()=>{
-    const text=$('feedback').value.trim();if(!text)return;
-    try{if(navigator.share)await navigator.share({title:'Scrims PRO feedback',text});else await copyText(text);}
-    catch(e){if(e.name!=='AbortError')status('shareStatus','shareFailed');}
-};
-
-/* V7: tournament management, local archive and optional authenticated cloud */
-const labels7={
-manage:['إدارة البطولة','Tournament management'],stage:['المرحلة','Stage'],groups:['المجموعات','Groups'],final:['النهائيات','Finals'],single:['مرحلة واحدة','Single stage'],groupFilter:['فلتر المجموعة','Group filter'],group:['المجموعة','Group'],roster:['تسجيل الفرق','Team registration'],players:['أسماء اللاعبين (بفاصلة)','Player names (comma separated)'],saveTeam:['حفظ الفريق','Save team'],schedule:['جدول الرومات','Match schedule'],map:['الخريطة','Map'],date:['الموعد المحلي','Local date/time'],saveMatch:['حفظ الموعد','Save match'],calendarHint:['نزّل الموعد إلى تقويم الهاتف واضبط التذكير فيه. لا يرسل التطبيق تنبيهات تلقائية إلى الكروبات.','Add the match to your phone calendar and enable its reminders. The app does not send automatic group notifications.'],calendar:['إضافة للتقويم','Add to calendar'],penalties:['العقوبات','Penalties'],deduct:['النقاط المخصومة','Points deducted'],reason:['السبب','Reason'],addPenalty:['إضافة عقوبة','Add penalty'],playerStats:['إحصائيات اللاعبين','Player statistics'],playerHint:['تسجل إحصائيات اللاعبين يدوياً بشكل مستقل عن نقاط الفريق. MVP حسب القتلات ثم الضرر.','Player statistics are entered separately from team points. MVP by kills, then damage.'],player:['اللاعب','Player'],damage:['الضرر','Damage'],savePlayer:['حفظ الإحصائية','Save player stats'],compare:['مقارنة فريقين','Compare teams'],champions:['سجل الأبطال','Hall of champions'],archiveWinner:['حفظ بطل البطولة الحالية','Archive current champion'],audit:['سجل التعديلات المحلي','Local activity log'],cloud:['السحابة ولوحة المنظم','Cloud & organizer access'],cloudHint:['اختياري: يتطلب مشروع Supabase وجداول ملف setup.sql وحساب منظم مُنشأ مسبقاً. استعمل المفتاح العام فقط. لا تضع مفتاح service_role أو كلمة السر في الكود.','Optional: requires a Supabase project, setup.sql tables and a pre-created organizer account. Use only the public key; never embed service_role or passwords.'],email:['بريد المنظم','Organizer email'],password:['كلمة المرور','Password'],connect:['اتصال','Connect'],login:['دخول المنظم','Organizer login'],logout:['خروج','Sign out'],cloudSave:['حفظ نسخة سحابية','Save cloud backup'],cloudLoad:['استرجاع نسخة سحابية','Restore cloud backup'],publish:['نشر الترتيب','Publish standings'],unpublish:['إلغاء النشر','Unpublish'],publicHint:['النشر اختياري: ينشر اسم البطولة وأسماء الفرق ونقاطها فقط. لا ينشر أسماء اللاعبين أو الصور أو السجل. الترتيب يتحدث كل 30 ثانية، ويمكن تشغيل النشر التلقائي بعد أول نشر.','Publishing is optional: tournament name, team names and scores only. No player names, pictures or logs. Viewers refresh every 30 seconds; optional auto-publish is available after first publication.'],live:['الترتيب المباشر','Live standings'],refresh:['تحديث','Refresh'],design:['تصميم صورة النتائج','Results image designer'],posterTitle:['عنوان إضافي للصورة','Poster title'],posterColor:['لون التمييز','Accent color'],posterBg:['لون الخلفية','Background color'],posterLogo:['شعار البطولة','Tournament logo'],penalty:['خصم','Penalty'],overview:['الرئيسية','Home']};
-labels7.autoLive=['تحديث الترتيب المنشور تلقائياً لهذه البطولة أثناء تسجيل الدخول','Automatically update published standings for this tournament while signed in'];
-for(const [k,v] of Object.entries(labels7)){ar[k]=v[0];en[k]=v[1];}
-const L=(a,b)=>state.lang==='ar'?a:b;
-function extraEvent(e,src={}){
-    const str=(x,n)=>typeof x==='string'?x.slice(0,n):'';
-    const arr=(x)=>Array.isArray(x)?x.slice(0,2000):[];
-    const goodId=x=>typeof x==='string'&&x.length<=100?x:uid();
-    const stage=x=>['groups','final','single'].includes(x)?x:'single';
-    e.stage=stage(src.stage); e.groupFilter='all';
-    e.roster=arr(src.roster).filter(x=>x&&str(x.name,45).trim()).map(x=>({name:str(x.name,45),group:str(x.group,20),players:arr(x.players).filter(y=>typeof y==='string').slice(0,12).map(y=>str(y,45))}));
-    e.schedule=arr(src.schedule).filter(x=>x&&valid(x.round,1,100)&&typeof x.date==='string'&&Number.isFinite(Date.parse(x.date))).map(x=>({round:x.round,date:str(x.date,30),map:str(x.map,30),stage:stage(x.stage)}));
-    e.penalties=arr(src.penalties).filter(x=>x&&str(x.name,45).trim()&&valid(x.round,1,100)&&valid(x.points,1,1000)).map(x=>({id:goodId(x.id),name:str(x.name,45),round:x.round,points:x.points,reason:str(x.reason,100)}));
-    e.players=arr(src.players).filter(x=>x&&str(x.name,45).trim()&&str(x.team,45).trim()&&valid(x.round,1,100)&&valid(x.kills,0,99)&&valid(x.damage,0,99999)).map(x=>({id:goodId(x.id),name:str(x.name,45),team:str(x.team,45),round:x.round,kills:x.kills,damage:x.damage}));
-    e.champions=arr(src.champions).filter(x=>x&&str(x.name,45).trim()&&Number.isFinite(x.total)).map(x=>({name:str(x.name,45),total:x.total,date:str(x.date,40)}));
-    e.audit=arr(src.audit).filter(x=>x&&typeof x.text==='string').slice(0,100).map(x=>({text:str(x.text,150),date:str(x.date,40)}));
-    const color=(x,d)=>typeof x==='string'&&/^#[0-9a-f]{6}$/i.test(x)?x:d;
-    e.poster={title:str(src.poster?.title,80),accent:color(src.poster?.accent,'#ffc34b'),bg:color(src.poster?.bg,'#101827'),logo:typeof src.poster?.logo==='string'&&/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(src.poster.logo)&&src.poster.logo.length<200000?src.poster.logo:''};
-    return e;
-}
-function ensure7(e){if(!Array.isArray(e.roster))extraEvent(e);return e;}
-const oldScores=scores, oldRows=rows, oldRender=render, oldRenderBoard=renderBoard, oldSave=save;
-function scope7(r,e){const match=e.schedule.find(x=>x.round===r.round);return e.stage==='single'||match?.stage===e.stage;}
-rows=function(){const e=ensure7(current());return oldRows().filter(r=>scope7(r,e)&&(e.groupFilter==='all'||e.roster.some(x=>key(x.name)===key(r.name)&&x.group===e.groupFilter)));};
-scores=function(rr){const e=ensure7(current());const list=oldScores(rr);for(const x of list){const rounds=new Set(rr.filter(r=>key(r.name)===x.k).map(r=>r.round));x.penalty=e.penalties.filter(p=>key(p.name)===x.k&&rounds.has(p.round)).reduce((s,p)=>s+p.points,0);x.total-=x.penalty;}return list.sort((a,b)=>b.total-a.total||(e.tie==='wins'?b.wins-a.wins:e.tie==='placement'?b.p-a.p:b.kills-a.kills)||b.kills-a.kills||b.wins-a.wins||b.p-a.p||a.name.localeCompare(b.name));};
-let auditSnapshot='';
-function fingerprint(e){return JSON.stringify([e.id,e.stage,e.name,e.points,e.perKill,e.tie,e.results,e.roster,e.schedule,e.penalties,e.players,e.champions,e.poster]);}
-save=function(){const e=ensure7(current()),snap=fingerprint(e);if(auditSnapshot&&auditSnapshot!==snap){e.audit.unshift({text:L('تحديث بيانات البطولة','Tournament data updated'),date:new Date().toISOString()});e.audit=e.audit.slice(0,100);}auditSnapshot=snap;const ok=oldSave();if(ok)queueLiveUpdate();return ok;};
-function update7(){save();renderBoard();}
-function removeButton(fn){const b=el('button',T('remove'),'red');b.onclick=()=>{if(confirm(T('confirm'))){remember();fn();update7();}};return b;}
-function item7(area,title,sub,actions=[]){const item=el('div',undefined,'item'),info=el('div'),act=el('div');info.append(el('strong',title),el('small',sub));act.append(...actions);item.append(info,act);area.append(item);}
-function table7(area,head,rows){const table=el('table'),h=table.createTHead().insertRow();head.forEach(x=>h.append(el('th',x)));const b=table.createTBody();for(const row of rows){const tr=b.insertRow();row.forEach(x=>tr.insertCell().textContent=x);}area.replaceChildren(table);}
-function render7(){const e=ensure7(current());$('stage').value=e.stage;const groups=[...new Set(e.roster.map(x=>x.group).filter(Boolean))];if(!groups.includes(e.groupFilter))e.groupFilter='all';$('groupFilter').replaceChildren(opt('all',T('all')),...groups.map(x=>opt(x,x)));$('groupFilter').value=e.groupFilter;
-    for(const id of ['rosterList','scheduleList','penaltyList','playerRecords','championsList','auditList'])$(id).replaceChildren();
-    e.roster.forEach(x=>{const edit=el('button',T('edit'));edit.onclick=()=>{$('rosterTeam').value=x.name;$('rosterGroup').value=x.group;$('rosterPlayers').value=x.players.join(', ');};item7($('rosterList'),x.name,[x.group,x.players.join(' • ')].filter(Boolean).join(' | '),[edit,removeButton(()=>{e.roster=e.roster.filter(y=>y!==x);})]);});
-    e.schedule.slice().sort((a,b)=>a.round-b.round).forEach(x=>{const b=el('button',T('calendar'));b.onclick=()=>calendar7(x,e.name);item7($('scheduleList'),`${T('round')} ${x.round} · ${x.map}`,`${T(x.stage)} | ${new Date(x.date).toLocaleString()}`,[b,removeButton(()=>{e.schedule=e.schedule.filter(y=>y!==x);})]);});
-    e.penalties.forEach(x=>item7($('penaltyList'),`${x.name} −${x.points}`,`${T('round')} ${x.round} | ${x.reason}`,[removeButton(()=>{e.penalties=e.penalties.filter(y=>y!==x);})]));
-    const p=new Map();for(const x of e.players){const k=JSON.stringify([key(x.team),key(x.name)]);if(!p.has(k))p.set(k,{name:x.name,team:x.team,kills:0,damage:0});const a=p.get(k);a.kills+=x.kills;a.damage+=x.damage;}
-    const ranking=[...p.values()].sort((a,b)=>b.kills-a.kills||b.damage-a.damage);$('mvp').textContent=ranking[0]?`${ranking[0].name} · ${ranking[0].kills}`:'—';table7($('playerList'),[T('player'),T('team'),T('kills'),T('damage')],ranking.map(x=>[x.name,x.team,x.kills,x.damage]));
-    e.players.slice().reverse().forEach(x=>item7($('playerRecords'),`${x.name} · ${x.team}`,`${T('round')} ${x.round} | ${x.kills} / ${x.damage}`,[removeButton(()=>{e.players=e.players.filter(y=>y!==x);})]));
-    const names=new Map([...e.roster,...e.results].map(x=>[key(x.name),x.name]));$('teams').replaceChildren(...[...names.values()].map(x=>opt(x,x)));for(const id of ['compareA','compareB']){const before=$(id).value;$(id).replaceChildren(opt('',T('choose')),...[...names].map(([k,n])=>opt(k,n)));if(names.has(before))$(id).value=before;}compare7();
-    e.champions.slice().reverse().forEach(x=>item7($('championsList'),`🏆 ${x.name} · ${x.total}`,new Date(x.date).toLocaleString(),[removeButton(()=>{e.champions=e.champions.filter(y=>y!==x);})]));
-    e.audit.slice(0,20).forEach(x=>item7($('auditList'),x.text,new Date(x.date).toLocaleString()));
-    $('posterTitle').value=e.poster.title;$('posterColor').value=e.poster.accent;$('posterBg').value=e.poster.bg;
-    const tb=$('table').querySelector('table');if(tb){const h=el('th',T('penalty'));tb.tHead.rows[0].insertBefore(h,tb.tHead.rows[0].lastChild);standings().forEach((x,i)=>{const tr=tb.tBodies[0].rows[i],td=el('td',String(x.penalty||0));tr.insertBefore(td,tr.lastChild);});}
-}
-renderBoard=function(){ensure7(current());oldRenderBoard();render7();};render=function(){ensure7(current());oldRender();};
-function compare7(){const a=$('compareA').value,b=$('compareB').value,list=scores(current().results);const x=list.find(t=>t.k===a),y=list.find(t=>t.k===b);table7($('comparison'),['',x?.name||'—',y?.name||'—'],['total','kills','wins','matches','penalty'].map(k=>[T(k),x?.[k]??0,y?.[k]??0]));}
-$('compareA').onchange=$('compareB').onchange=compare7;
-$('stage').onchange=()=>{remember();current().stage=$('stage').value;update7();};$('groupFilter').onchange=()=>{current().groupFilter=$('groupFilter').value;renderBoard();};
-$('rosterForm').onsubmit=async ev=>{ev.preventDefault();const e=current(),name=$('rosterTeam').value.trim();if(!name)return;try{const f=$('rosterLogo').files[0],logo=f?await readLogo(f):null;if(e!==current())return;remember();e.roster=e.roster.filter(x=>key(x.name)!==key(name));e.roster.push({name,group:$('rosterGroup').value.trim(),players:$('rosterPlayers').value.split(/[,،]/).map(x=>x.trim()).filter(Boolean).slice(0,12)});if(logo)e.logos[key(name)]=logo;ev.target.reset();update7();}catch(err){msg('bad');}};
-$('scheduleForm').onsubmit=ev=>{ev.preventDefault();const e=current(),round=+$('scheduleRound').value,date=$('scheduleDate').value;if(!valid(round,1,100)||!Number.isFinite(Date.parse(date)))return;remember();e.schedule=e.schedule.filter(x=>x.round!==round);e.schedule.push({round,date,map:$('scheduleMap').value,stage:$('scheduleStage').value});ev.target.reset();update7();};
-function calendar7(x,name){const stamp=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');const start=new Date(x.date),end=new Date(+start+45*60000);const esc=s=>String(s).replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/[,;]/g,'\\$&');const data=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ScrimsPRO//V7//EN','BEGIN:VEVENT','UID:'+uid()+'@scrims','DTSTAMP:'+stamp(new Date()),'DTSTART:'+stamp(start),'DTEND:'+stamp(end),'SUMMARY:'+esc(name+' • '+x.map+' #'+x.round),'BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:Match reminder','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');download(new Blob([data],{type:'text/calendar'}),'scrims-match.ics');}
-$('penaltyForm').onsubmit=ev=>{ev.preventDefault();const name=$('penaltyTeam').value.trim(),round=+$('penaltyRound').value,points=+$('penaltyPoints').value,reason=$('penaltyReason').value.trim();if(!name||!reason||!valid(round,1,100)||!valid(points,1,1000))return;remember();current().penalties.push({id:uid(),name,round,points,reason});ev.target.reset();update7();};
-$('playerForm').onsubmit=ev=>{ev.preventDefault();const e=current(),team=$('playerTeam').value.trim(),name=$('playerName').value.trim(),round=+$('playerRound').value,kills=+$('playerKills').value,damage=+$('playerDamage').value;if(!name||!team||!valid(round,1,100)||!valid(kills,0,99)||!valid(damage,0,99999))return;remember();e.players=e.players.filter(x=>!(key(x.name)===key(name)&&key(x.team)===key(team)&&x.round===round));e.players.push({id:uid(),name,team,round,kills,damage});ev.target.reset();update7();};
-$('archiveWinner').onclick=()=>{const e=current(),rr=e.results.filter(r=>scope7(r,e)),x=scores(rr)[0];if(!x)return msg('empty');if(!confirm(L('حفظ المتصدر الحالي في سجل الأبطال؟','Archive current leader?')))return;remember();e.champions.push({name:x.name,total:x.total,date:new Date().toISOString()});update7();};
-for(const [id,k] of [['posterTitle','title'],['posterColor','accent'],['posterBg','bg']])$(id).onchange=()=>{current().poster[k]=$(id).value;save();};
-$('posterLogo').onchange=async()=>{const e=current(),f=$('posterLogo').files[0];if(f)try{const logo=await readLogo(f);if(e===current()){e.poster.logo=logo;save();}}catch(err){msg('bad');}};
-$('posterClear').onclick=()=>{current().poster.logo='';$('posterLogo').value='';save();};
-// Public results contain no private roster or backup information.
-// Set these two public values after creating the Supabase project.
-const CLOUD_DEFAULT={url:'',key:''};
-let cloud=null,owner=null,cloudConfig=null,cloudTimer=null,autoEvent=null,publishedEvent=null,publishTimer=null,publishing=Promise.resolve();
-const cloudMsg=(a,b)=>$('cloudStatus').textContent=L(a,b);
-function stopAuto(){autoEvent=null;publishedEvent=null;clearTimeout(publishTimer);$('autoPublish').checked=false;$('autoPublish').disabled=true;$('publicLink').hidden=$('copyPublic').hidden=true;}
-function cloudControls(){if(!owner)stopAuto();for(const id of ['cloudSave','cloudLoad','cloudPublish','cloudUnpublish','cloudLogout'])$(id).disabled=!owner;}
-async function connectCloud(){const url=$('cloudUrl').value.trim().replace(/\/$/,''),k=$('cloudKey').value.trim();if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)||!k||k.startsWith('sb_secret_'))throw Error('configuration');if(!k.startsWith('sb_publishable_')){try{const p=JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));if(p.role!=='anon')throw Error('role');}catch(e){throw Error('key');}}const sdk=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');cloud=sdk.createClient(url,k,{auth:{persistSession:false,autoRefreshToken:true,detectSessionInUrl:false}});cloudConfig={url,key:k};owner=null;cloudControls();}
-function cloudAction(fn){return async()=>{try{await fn();}catch(e){cloudMsg('تعذرت العملية. تحقق من الإعدادات والاتصال والصلاحيات.','Action failed. Check configuration, connection and permissions.');}};}
-$('cloudUrl').value=CLOUD_DEFAULT.url;$('cloudKey').value=CLOUD_DEFAULT.key;
-$('cloudConnect').onclick=cloudAction(async()=>{await connectCloud();cloudMsg('تم تجهيز الاتصال؛ سجّل الدخول.','Connection configured; sign in.');});
-$('cloudLogin').onclick=cloudAction(async()=>{if(!cloud)await connectCloud();const password=$('cloudPassword').value;$('cloudPassword').value='';const {data,error}=await cloud.auth.signInWithPassword({email:$('cloudEmail').value.trim(),password});if(error)throw error;owner=data.user;cloudControls();cloudMsg('تم دخول المنظم','Organizer signed in');});
-$('cloudLogout').onclick=cloudAction(async()=>{const {error}=await cloud.auth.signOut();if(error)throw error;owner=null;cloudControls();cloudMsg('تم تسجيل الخروج','Signed out');});
-$('cloudSave').onclick=cloudAction(async()=>{if(!owner)return;const {error}=await cloud.from('scrims_backups').upsert({owner_id:owner.id,payload:state,updated_at:new Date().toISOString()});if(error)throw error;cloudMsg('تم حفظ النسخة السحابية','Cloud backup saved');});
-$('cloudLoad').onclick=cloudAction(async()=>{if(!owner||!confirm(T('restore')))return;const {data,error}=await cloud.from('scrims_backups').select('payload').eq('owner_id',owner.id).single();if(error)throw error;const next=normalize(data.payload);remember();state=next;switchTo(next.active);cloudMsg('تم استرجاع النسخة','Backup restored');});
-function publicURL(id){const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('live',id);return url.href;}
-function sendPublic(e){const client=cloud,user=owner;if(!user)return Promise.reject(Error('auth'));const list=scores(e.results.filter(r=>scope7(r,e))).map((x,i)=>({pos:i+1,name:x.name,total:x.total,kills:x.kills,wins:x.wins}));const payload={id:e.id,owner_id:user.id,title:e.name,standings:list,updated_at:new Date().toISOString()};const job=publishing.catch(()=>{}).then(async()=>{if(client!==cloud||owner?.id!==user.id)throw Error('auth');const {error}=await client.from('scrims_public').upsert(payload);if(error)throw error;});publishing=job;return job;}
-function queueLiveUpdate(){if(!autoEvent||!owner)return;if(autoEvent!==current().id){stopAuto();return;}clearTimeout(publishTimer);publishTimer=setTimeout(()=>{if(!owner||autoEvent!==current().id)return;sendPublic(current()).then(()=>cloudMsg('تم تحديث الترتيب تلقائياً','Standings auto-updated')).catch(()=>cloudMsg('فشل تحديث الترتيب؛ أعد النشر يدوياً','Automatic update failed; republish manually'));},2000);}
-$('cloudPublish').onclick=cloudAction(async()=>{if(!owner||!confirm(T('publicHint')))return;const e=current();await sendPublic(e);if(e!==current())return;publishedEvent=e.id;$('autoPublish').disabled=false;$('publicLink').value=publicURL(e.id);$('publicLink').hidden=$('copyPublic').hidden=false;cloudMsg('تم نشر الترتيب. يمكنك تفعيل التحديث التلقائي.','Standings published. You may enable automatic updates.');});
-$('autoPublish').onchange=()=>{if($('autoPublish').checked&&owner&&publishedEvent===current().id){autoEvent=publishedEvent;queueLiveUpdate();}else{autoEvent=null;clearTimeout(publishTimer);}};
-$('cloudUnpublish').onclick=cloudAction(async()=>{if(!owner||!confirm(T('confirm')))return;const id=current().id;stopAuto();await publishing.catch(()=>{});const {error}=await cloud.from('scrims_public').delete().eq('id',id).eq('owner_id',owner.id);if(error)throw error;$('publicLink').hidden=$('copyPublic').hidden=true;cloudMsg('تم إلغاء النشر','Unpublished');});
-$('copyPublic').onclick=async()=>{try{await navigator.clipboard.writeText($('publicLink').value);}catch(e){prompt(T('copy'),$('publicLink').value);}};
-async function liveRefresh(){try{if(!cloud)await connectCloud();const id=new URLSearchParams(location.search).get('live');const {data,error}=await cloud.from('scrims_public').select('title,standings,updated_at').eq('id',id).maybeSingle();if(error||!data)throw Error('not published');$('liveTitle').textContent=data.title;table7($('liveTable'),['#',T('team'),T('kills'),T('wins'),T('total')],data.standings.map(x=>[x.pos,x.name,x.kills,x.wins,x.total]));$('liveStatus').textContent=new Date(data.updated_at).toLocaleString();}catch(e){$('liveTitle').textContent='';$('liveTable').replaceChildren();$('liveStatus').textContent=L('النتائج غير منشورة أو الاتصال غير متاح.','Results unavailable or unpublished.');}}
-$('liveRefresh').onclick=liveRefresh;cloudControls();
-function startLive(){if(!new URLSearchParams(location.search).has('live'))return;document.querySelectorAll('main>section:not(#publicPanel),main>nav').forEach(x=>x.hidden=true);$('publicPanel').hidden=false;$('lang').onclick=()=>{state.lang=state.lang==='ar'?'en':'ar';document.documentElement.dir=state.lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(n=>n.textContent=T(n.dataset.t));$('lang').textContent=state.lang==='ar'?'EN':'عربي';liveRefresh();};liveRefresh();cloudTimer=setInterval(()=>{if(!document.hidden)liveRefresh();},30000);}
-
-ensure7(current());auditSnapshot=fingerprint(current());render();startLive();
-</script></body></html>
+bind('imageToPdf',async()=>{const blob=await canvasBlob(requireImage());output(await makeImagePdf([{blob}],true,false),'lamma-image.pdf');msg('imageStatus','تم إنشاء PDF.');},'imageStatus');
+bind('imageToOcr',async()=>{ocrSource=await canvasBlob(requireImage());$('ocrInput').value='';go('ocr');msg('ocrStatus','تم نقل الصورة المعدّلة. اضغط قراءة الصورة.');},'imageStatus');
+bind('imageToBook',async()=>{if(book.length>=40)throw Error('الحد الأقصى 40 صفحة');book.push({blob:await canvasBlob(requireImage()),name:'صورة معدّلة'});renderBook();go('book');msg('bookStatus','تمت إضافة الصورة للملزمة.');},'imageStatus');
+let pdfFiles=[];
+$('pdfInput').onchange=()=>{pdfFiles=Array.from($('pdfInput').files).slice(0,12);$('pdfList').textContent=pdfFiles.map(f=>f.name).join('، ')||'ماكو ملفات';if($('pdfInput').files.length>12)msg('pdfStatus','تم اختيار أول 12 ملفاً فقط.');};
+function requirePdfs(){if(!pdfFiles.length)throw Error('اختر ملف PDF');if(pdfFiles.reduce((n,f)=>n+f.size,0)>70*1024*1024)throw Error('مجموع الملفات أكبر من 70 MB');}
+function pageIndices(text,n){const out=[];for(const token of text.split(',')){const m=token.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);if(!m)throw Error('اكتب نطاقاً مثل 1-3,5');const a=Number(m[1]),b=Number(m[2]||m[1]);if(a<1||b<a||b>n)throw Error(`الصفحات المتاحة: 1 إلى ${n}`);for(let i=a;i<=b;i++)if(!out.includes(i-1))out.push(i-1);}return out;}
+bind('mergePdf',async()=>{requirePdfs();msg('pdfStatus','جاري تجهيز الملفات...');const {PDFDocument}=await lib('pdf'),out=await PDFDocument.create();for(const f of pdfFiles){const d=await PDFDocument.load(await f.arrayBuffer());for(const p of await out.copyPages(d,d.getPageIndices()))out.addPage(p);}output(new Blob([await out.save()],{type:'application/pdf'}),'lamma-merged.pdf');msg('pdfStatus',`تم دمج ${out.getPageCount()} صفحة.`);},'pdfStatus');
+bind('extractPdf',async()=>{requirePdfs();msg('pdfStatus','جاري تجهيز الملف...');const {PDFDocument}=await lib('pdf'),d=await PDFDocument.load(await pdfFiles[0].arrayBuffer()),out=await PDFDocument.create();for(const p of await out.copyPages(d,pageIndices($('pageRange').value,d.getPageCount())))out.addPage(p);output(new Blob([await out.save()],{type:'application/pdf'}),'lamma-pages.pdf');msg('pdfStatus',`تم استخراج ${out.getPageCount()} صفحة.`);},'pdfStatus');
+bind('compactPdf',async()=>{requirePdfs();msg('pdfStatus','جاري إعادة الحفظ...');const {PDFDocument}=await lib('pdf'),d=await PDFDocument.load(await pdfFiles[0].arrayBuffer()),bytes=await d.save({useObjectStreams:true});if(bytes.length>=pdfFiles[0].size){msg('pdfStatus','إعادة الحفظ لم تقلل حجم الملف؛ احتفظ بالأصل.');return;}output(new Blob([bytes],{type:'application/pdf'}),'lamma-compact.pdf');msg('pdfStatus',`الحجم انخفض ${Math.round((1-bytes.length/pdfFiles[0].size)*100)}%.`);},'pdfStatus');
+function renderBook(){const root=$('bookList');root.replaceChildren();book.forEach((f,i)=>{const row=el('div','listitem'),d=el('div','',`${i+1}. ${f.name}`);row.append(d,btn('↑',()=>{if(i>0){[book[i-1],book[i]]=[book[i],book[i-1]];renderBook();}}),btn('↓',()=>{if(i<book.length-1){[book[i+1],book[i]]=[book[i],book[i+1]];renderBook();}}),btn('حذف',()=>{book.splice(i,1);renderBook();},'danger mini'));root.append(row);});if(!book.length)root.append(el('div','empty','أضف صور الصفحات.'));}
+$('bookInput').onchange=()=>{const picks=Array.from($('bookInput').files);for(const f of picks){if(book.length>=40)break;if(f.size<=35*1024*1024)book.push({blob:f,name:f.name});}if(picks.length)msg('bookStatus',`${book.length} صفحة جاهزة. الحد 40 صفحة و35 MB للصورة.`);$('bookInput').value='';renderBook();};
+bind('makeBook',async()=>{const snapshot=book.slice();msg('bookStatus','جاري إنشاء الملزمة...');const blob=await makeImagePdf(snapshot,$('bookSize').value==='a4',$('bookNumbers').checked);output(blob,safeName($('bookName').value)+'.pdf');msg('bookStatus',`تم إنشاء ملزمة من ${snapshot.length} صفحة.`);},'bookStatus');
+$('clearBook').onclick=()=>{if(book.length&&confirm('تمسح جميع صفحات الملزمة؟')){book=[];renderBook();}};
+$('ocrInput').onchange=()=>{ocrSource=$('ocrInput').files[0]||null;msg('ocrStatus',ocrSource?'الصورة جاهزة.':'');};
+bind('runOcr',async()=>{if(!ocrSource)throw Error('اختر صورة');if(ocrSource.size>35*1024*1024)throw Error('الصورة كبيرة');msg('ocrStatus','جاري تحميل محرك القراءة وملفات اللغة...');const T=await lib('ocr');let worker;try{worker=await T.createWorker($('ocrLang').value,1,{logger:m=>{if(m.status==='recognizing text')msg('ocrStatus',`قراءة النص ${Math.round(m.progress*100)}%`);}});const res=await worker.recognize(ocrSource);$('ocrText').value=res.data.text;msg('ocrStatus',res.data.text.trim()?'تمت القراءة. راجع النص قبل النسخ.':'لم يتم العثور على نص واضح.');}finally{if(worker)await worker.terminate();}},'ocrStatus');
+bind('copyOcr',async()=>{await copy($('ocrText').value);msg('ocrStatus','تم النسخ.');},'ocrStatus');
+bind('saveOcr',()=>{if(!$('ocrText').value.trim())throw Error('ماكو نص للحفظ');output(new Blob([$ ('ocrText').value],{type:'text/plain;charset=utf-8'}),'lamma-text.txt');msg('ocrStatus','تم إنشاء النص.');},'ocrStatus');
+function wrapLines(ctx,text,max){const lines=[];for(const line of text.split('\n')){let cur='';for(const word of line.split(/\s+/)){const test=cur?cur+' '+word:word;if(ctx.measureText(test).width>max&&cur){lines.push(cur);cur='';}if(ctx.measureText(word).width>max){for(const char of Array.from(word)){if(ctx.measureText(cur+char).width>max&&cur){lines.push(cur);cur='';}cur+=char;}}else cur=cur?cur+' '+word:word;}lines.push(cur);}return lines;}
+function renderDesign(){const c=$('designCanvas'),[w,h]=$('designSize').value.split(',').map(Number);c.width=w;c.height=h;const ctx=c.getContext('2d'),bg=$('designBg').value,fg=$('designFg').value,tpl=$('designTemplate').value;ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);if(designSource){const s=Math.max(w/designSource.naturalWidth,h/designSource.naturalHeight);ctx.drawImage(designSource,(w-designSource.naturalWidth*s)/2,(h-designSource.naturalHeight*s)/2,designSource.naturalWidth*s,designSource.naturalHeight*s);ctx.fillStyle=bg+'bb';ctx.fillRect(0,0,w,h);}const m=w*.085;ctx.strokeStyle=fg+'70';ctx.lineWidth=4;ctx.strokeRect(m*.55,m*.55,w-m*1.1,h-m*1.1);ctx.fillStyle=fg;ctx.direction='rtl';ctx.textAlign='right';ctx.textBaseline='top';if(tpl!=='minimal'){ctx.font=`700 ${Math.round(w*.035)}px Tahoma,Arial`;ctx.fillText(tpl==='announcement'?'إعلان':'بطاقة دراسة',w-m,m);ctx.fillRect(w-m-w*.14,m+w*.055,w*.14,4);}let y=h*.19;const title=$('designTitle').value,body=$('designBody').value,max=w-2*m;let size=Math.round(w*.072);let lines;do{ctx.font=`bold ${size}px Tahoma,Arial`;lines=wrapLines(ctx,title,max);if(lines.length<=3||size<=26)break;size-=4;}while(true);for(const l of lines){ctx.fillText(l,w-m,y,max);y+=size*1.35;}y+=h*.04;let bs=Math.round(w*.044),bl;do{ctx.font=`${bs}px Tahoma,Arial`;bl=wrapLines(ctx,body,max);if(y+bl.length*bs*1.6<h-m||bs<=18)break;bs-=3;}while(true);for(const l of bl){if(y+bs>h-m)break;ctx.fillText(l,w-m,y,max);y+=bs*1.6;}}
+for(const id of ['designSize','designTemplate','designBg','designFg','designTitle','designBody'])$(id).oninput=renderDesign;
+$('designInput').onchange=async()=>{try{designSource=await loadImage($('designInput').files[0]);renderDesign();}catch(e){msg('designStatus',e.message,true);}};
+$('clearDesignImage').onclick=()=>{designSource=null;$('designInput').value='';renderDesign();};
+bind('saveDesign',async()=>{renderDesign();output(await canvasBlob($('designCanvas')),'lamma-post.png');msg('designStatus','تم إنشاء التصميم.');},'designStatus');
+bind('shareDesign',async()=>{renderDesign();await shareFile(await canvasBlob($('designCanvas')),'lamma-post.png');},'designStatus');
+bind('makeQr',async()=>{const text=$('qrText').value.trim();if(!text)throw Error('أدخل النص أو الرابط');msg('qrStatus','جاري إنشاء الرمز...');const QR=await lib('qr');$('qrView').replaceChildren();new QR($('qrView'),{text,width:256,height:256,correctLevel:QR.CorrectLevel.M});msg('qrStatus','الرمز جاهز. جرّب مسحه قبل النشر.');},'qrStatus');
+bind('saveQr',async()=>{const raw=$('qrView').querySelector('canvas');if(!raw)throw Error('أنشئ الرمز أولاً');const c=el('canvas');c.width=c.height=raw.width+64;const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(raw,32,32);output(await canvasBlob(c),'lamma-qr.png');msg('qrStatus','تم إنشاء الصورة.');},'qrStatus');
+function renderGrades(){const root=$('gradeList');root.replaceChildren();let total=0,weights=0;state.grades.forEach((g,i)=>{total+=g.grade*g.weight;weights+=g.weight;const row=el('div','listitem');row.append(el('div','',`${g.name} — ${g.grade}/100 × ${g.weight}`),btn('حذف',()=>{state.grades.splice(i,1);save();renderGrades();},'danger mini'));root.append(row);});$('average').textContent=weights?(total/weights).toFixed(2)+'%':'—';}
+function num(id,min,max,integer=false){const raw=$(id).value;if(raw.trim()==='')throw Error('أكمل الحقول الرقمية');const n=Number(raw);if(!Number.isFinite(n)||n<min||n>max||(integer&&!Number.isInteger(n)))throw Error('تأكد من القيم الرقمية');return n;}
+bind('addGrade',()=>{const name=$('subjectName').value.trim();if(!name)throw Error('اكتب اسم المادة');state.grades.push({name,grade:num('grade',0,100),weight:num('weight',.01,100)});const ok=save();renderGrades();$('subjectName').value='';msg('gradeStatus',ok?'تم الحفظ.':'حُفظ مؤقتاً؛ التخزين المحلي غير متاح.');},'gradeStatus');
+function renderTasks(){const root=$('taskList');root.replaceChildren();const list=state.tasks.map((t,i)=>({t,i})).sort((a,b)=>Number(a.t.done)-Number(b.t.done)||(a.t.date+a.t.time).localeCompare(b.t.date+b.t.time));for(const {t,i} of list){const row=el('div','listitem'),check=el('input');check.type='checkbox';check.style.width='auto';check.checked=t.done;check.setAttribute('aria-label','إكمال '+t.name);check.onchange=()=>{t.done=check.checked;save();renderTasks();};const d=el('div','',`${t.name} · ${t.date} ${t.time}`);if(t.done)d.style.textDecoration='line-through';row.append(check,d,btn('تقويم',()=>calendarTask(t)),btn('حذف',()=>{state.tasks.splice(i,1);save();renderTasks();},'danger mini'));root.append(row);}if(!list.length)root.append(el('div','empty','ماكو مهام حالياً.'));}
+function calendarTask(t){const clean=s=>s.replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/[,;]/g,m=>'\\'+m);const d=t.date.replace(/-/g,''),tm=t.time.replace(':','');const start=t.time?`DTSTART:${d}T${tm}00`:`DTSTART;VALUE=DATE:${d}`;const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z');const content=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//LAMMA//Study//AR','BEGIN:VEVENT',`UID:${Date.now()}-${Math.random().toString(36).slice(2)}@lamma.local`,`DTSTAMP:${stamp}`,start,`SUMMARY:${clean(t.name)}`,'END:VEVENT','END:VCALENDAR',''].join('\r\n');output(new Blob([content],{type:'text/calendar;charset=utf-8'}),'lamma-task.ics');}
+bind('addTask',()=>{const name=$('taskName').value.trim(),date=$('taskDate').value;if(!name||!date)throw Error('أدخل اسم المهمة والتاريخ');state.tasks.push({name,date,time:$('taskTime').value,done:false});const ok=save();renderTasks();$('taskName').value='';msg('taskStatus',ok?'تمت إضافة المهمة.':'تمت الإضافة مؤقتاً فقط.');},'taskStatus');
+function styled(s,upper,lower,digits){return Array.from(s,c=>{const n=c.codePointAt(0);if(n>=65&&n<=90)return String.fromCodePoint(upper+n-65);if(n>=97&&n<=122)return String.fromCodePoint(lower+n-97);if(digits&&n>=48&&n<=57)return String.fromCodePoint(digits+n-48);return c;}).join('');}
+function textRefresh(){const t=$('textInput').value,trim=t.trim();$('textCount').textContent=`${trim?trim.split(/\s+/u).length:0} كلمة · ${Array.from(t).length} حرف`;const root=$('decorList');root.replaceChildren();if(!trim)return;const short=Array.from(trim).slice(0,80).join('');for(const v of [`『${short}』`,`𓆩 ${short} 𓆪`,`★ ${short} ★`,styled(short,0x1d400,0x1d41a,0x1d7ce),styled(short,0x1d670,0x1d68a,0x1d7f6)]){const row=el('div','listitem');row.append(el('div','',v),btn('نسخ',async()=>{try{await copy(v);msg('textStatus','تم النسخ.');}catch(e){msg('textStatus',e.message,true);}}));root.append(row);}}
+$('textInput').oninput=textRefresh;
+document.querySelectorAll('[data-transform]').forEach(b=>b.onclick=()=>{const t=$('textInput').value;const op=b.dataset.transform;$('textOutput').value=op==='clean'?t.split('\n').map(x=>x.trim().replace(/[ \t]+/g,' ')).join('\n').trim():op==='upper'?t.toUpperCase():op==='lower'?t.toLowerCase():[...new Set(t.split('\n'))].join('\n');});
+bind('copyText',async()=>{await copy($('textOutput').value);msg('textStatus','تم النسخ.');},'textStatus');
+function ranking(){const points=state.rules.placements.split(',').map(Number),map=new Map();for(const g of state.games){const key=g.name.toLocaleLowerCase(),v=map.get(key)||{name:g.name,kills:0,points:0,wins:0};v.kills+=g.kills;v.points+=(points[g.rank-1]||0)+g.kills*state.rules.killPoints;v.wins+=Number(g.rank===1);map.set(key,v);}return [...map.values()].sort((a,b)=>b.points-a.points||b.wins-a.wins||b.kills-a.kills||a.name.localeCompare(b.name));}
+function renderGames(){const root=$('gameTable');root.replaceChildren();ranking().forEach((g,i)=>{const r=el('tr');for(const v of [i+1,g.name,g.kills,Number(g.points.toFixed(2))])r.append(el('td','',String(v)));root.append(r);});}
+function gameRules(){const p=$('placements').value.split(',').map(x=>x.trim());if(!p.length||p.length>100||p.some(x=>!x||!Number.isFinite(Number(x))||Number(x)<0||Number(x)>1000))throw Error('تحقق من نقاط المراكز');return {placements:p.join(','),killPoints:num('killPoints',0,100)};}
+bind('addGame',()=>{const name=$('teamName').value.trim();if(!name)throw Error('اكتب اسم الفريق');const g={name,round:num('gameRound',1,100,true),rank:num('rank',1,100,true),kills:num('kills',0,100,true)};const rules=gameRules(),idx=state.games.findIndex(x=>x.round===g.round&&x.name.toLowerCase()===g.name.toLowerCase());if(idx>=0&&!confirm('هذا الفريق موجود في نفس الروم. تستبدل النتيجة؟'))return;if(state.games.some((x,i)=>i!==idx&&x.round===g.round&&x.rank===g.rank))throw Error('المركز مستخدم في هذا الروم لفريق آخر');state.rules=rules;if(idx>=0)state.games.splice(idx,1);state.games.push(g);const ok=save();renderGames();msg('gameStatus',ok?'تم حفظ النتيجة.':'تم الحفظ مؤقتاً.');},'gameStatus');
+for(const id of ['placements','killPoints'])$(id).onchange=()=>{try{state.rules=gameRules();save();renderGames();msg('gameStatus','تم تطبيق نظام النقاط.');}catch(e){msg('gameStatus',e.message,true);}};
+$('undoGame').onclick=()=>{if(state.games.length&&confirm('تحذف آخر نتيجة مدخلة؟')){state.games.pop();save();renderGames();}};
+function csvCell(v){const s=String(v);return '"'+(/^[=+\-@\t\r]/.test(s)?"'"+s:s).replace(/"/g,'""')+'"';}
+bind('gameCsv',()=>{const rows=ranking();if(!rows.length)throw Error('أضف نتائج أولاً');const csv=[['المركز','الفريق','القتلات','النقاط','الفوز'],...rows.map((g,i)=>[i+1,g.name,g.kills,g.points,g.wins])].map(r=>r.map(csvCell).join(',')).join('\r\n');output(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),'lamma-scrims.csv');msg('gameStatus','تم تصدير الجدول.');},'gameStatus');
+function renderAll(){applyTheme();renderHome();renderStars();renderGrades();renderTasks();renderGames();renderBook();renderFiles();textRefresh();$('placements').value=state.rules.placements;$('killPoints').value=state.rules.killPoints;}
+bind('exportData',()=>{output(new Blob([JSON.stringify({app:'LAMMA',version:1,state},null,2)],{type:'application/json'}),'lamma-backup.json');msg('settingsStatus','تم إنشاء نسخة احتياطية.');},'settingsStatus');
+$('importData').onchange=async()=>{try{const f=$('importData').files[0];if(!f)return;if(f.size>2*1024*1024)throw Error('النسخة كبيرة جداً');const b=JSON.parse(await f.text());if(b.app!=='LAMMA'||b.version!==1)throw Error('هذه ليست نسخة لمّة V1');const next=validState(b.state);if(confirm('تستبدل بيانات لمّة الحالية بالنسخة الاحتياطية؟')){state=next;const ok=save();renderAll();msg('settingsStatus',ok?'تم الاسترجاع.':'تم الاسترجاع مؤقتاً فقط.');}}catch(e){msg('settingsStatus',e.message,true);}finally{$('importData').value='';}};
+$('clearData').onclick=()=>{if(confirm('تمسح إعدادات لمّة والدرجات والمهام ونتائج السكرمات المحلية؟')){state=defaultState();save();renderAll();msg('settingsStatus','تمت إعادة ضبط بيانات لمّة.');}};
+bind('copyFeedback',async()=>{await copy($('feedback').value.trim());msg('feedbackStatus','تم النسخ. شاركه مع مدير التطبيق بالطريقة المتاحة لك.');},'feedbackStatus');
+$('theme').onclick=()=>{state.theme=state.theme==='dark'?'light':'dark';applyTheme();save();};
+$('shareApp').onclick=async()=>{const url=location.protocol==='https:'?location.href.split('#')[0]:'';if(!url){alert('ارفع التطبيق إلى رابط HTTPS أولاً حتى تشاركه.');return;}try{if(navigator.share)await navigator.share({title:'لمّة | LAMMA',text:'أدوات الصور والملفات والدراسة',url});else{await copy(url);alert('تم نسخ الرابط.');}}catch(e){if(e.name!=='AbortError')alert('ما تمّت المشاركة. انسخ رابط التطبيق من المتصفح.');}};
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+document.querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{const id=b.dataset.fav;state.favorites=state.favorites.includes(id)?state.favorites.filter(x=>x!==id):[...state.favorites,id];save();renderStars();renderHome();});
+$('search').oninput=()=>{const q=$('search').value.trim().toLowerCase();renderGrid('allGrid',tools.filter(t=>t.join(' ').toLowerCase().includes(q)));};
+renderGrid('quickGrid',tools.slice(0,6));renderGrid('allGrid',tools);renderAll();
+// The previous full scrims app is optional; don't expose a broken link on single-file deployments.
+if(location.protocol==='file:'){$('fullScrims').classList.add('hidden');}else{fetch('scrims.html',{method:'HEAD'}).then(r=>{if(!r.ok)$('fullScrims').classList.add('hidden');}).catch(()=>$('fullScrims').classList.add('hidden'));}
+// Optional Telegram WebApp integration. The local tools do not depend on it.
+if(location.protocol==='https:' && /tgWebApp/i.test(location.hash+location.search)){const sdk=document.createElement('script');sdk.src='https://telegram.org/js/telegram-web-app.js';sdk.onload=()=>{const app=window.Telegram?.WebApp;if(app){app.ready();app.expand();}};document.head.append(sdk);}
+</script>
+</body>
+</html>
