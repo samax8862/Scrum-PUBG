@@ -5,16 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>حاسبة نقاط السكرمات PRO</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <!-- مكتبة تحويل الجدول إلى صورة احترافية -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <!-- سكربت إعلانات Adsgram (يُفعّل عند وضع رقم البلوك الخاص بك) -->
-    <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
     <style>
         :root {
             --bg-color: #0b0f19;
             --card-bg: #151c2c;
             --primary: #f59e0b;
-            --primary-hover: #d97706;
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
             --border: #263147;
@@ -22,33 +18,33 @@
             --success: #10b981;
             --info: #3b82f6;
         }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            font-family: system-ui, -apple-system, sans-serif;
         }
+
         body {
             background-color: var(--bg-color);
             color: var(--text-main);
             padding: 14px;
             padding-bottom: 40px;
         }
+
         .header {
             text-align: center;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             padding-bottom: 10px;
             border-bottom: 1px solid var(--border);
         }
+
         .header h1 {
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             color: var(--primary);
-            margin-bottom: 4px;
         }
-        .header p {
-            font-size: 0.82rem;
-            color: var(--text-muted);
-        }
+
         .card {
             background: var(--card-bg);
             border-radius: 12px;
@@ -56,19 +52,21 @@
             margin-bottom: 14px;
             border: 1px solid var(--border);
         }
-        .title-input-row { margin-bottom: 10px; }
+
         .form-grid {
             display: grid;
             grid-template-columns: 2fr 1fr 1fr;
             gap: 8px;
-            margin-bottom: 10px;
+            margin: 10px 0;
         }
+
         label {
             display: block;
-            font-size: 0.74rem;
+            font-size: 0.75rem;
             color: var(--text-muted);
             margin-bottom: 4px;
         }
+
         input {
             width: 100%;
             padding: 10px;
@@ -79,41 +77,51 @@
             font-size: 0.9rem;
             outline: none;
         }
-        input:focus { border-color: var(--primary); }
+
+        input:focus {
+            border-color: var(--primary);
+        }
+
         .btn {
             width: 100%;
-            padding: 11px;
+            padding: 12px;
             border: none;
             border-radius: 8px;
             font-weight: bold;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             cursor: pointer;
-            transition: 0.2s;
         }
-        .btn-primary { background: var(--primary); color: #0b0f19; }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #0b0f19;
+        }
+
         .actions-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 8px;
             margin-top: 12px;
         }
+
         .btn-img { background: var(--info); color: #fff; }
         .btn-copy { background: var(--success); color: #fff; }
         .btn-clear {
             grid-column: span 2;
-            background: rgba(239, 68, 68, 0.12);
+            background: rgba(239, 68, 68, 0.15);
             color: var(--danger);
             border: 1px solid var(--danger);
             padding: 8px;
-            font-size: 0.82rem;
+            font-size: 0.85rem;
         }
-        /* منطقة الجدول القابلة للتصوير */
+
         #captureArea {
-            background: linear-gradient(145deg, #151c2c 0%, #0f172a 100%);
-            padding: 14px;
+            background: #111827;
+            padding: 12px;
             border-radius: 10px;
             border: 1px solid var(--border);
         }
+
         .board-header {
             display: flex;
             justify-content: space-between;
@@ -122,203 +130,233 @@
             padding-bottom: 8px;
             border-bottom: 1px solid var(--border);
         }
+
         .board-title {
             font-size: 1rem;
             font-weight: bold;
             color: var(--primary);
         }
-        .board-badge {
-            font-size: 0.72rem;
-            background: rgba(245, 158, 11, 0.15);
-            color: var(--primary);
-            padding: 3px 8px;
-            border-radius: 6px;
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
         }
-        table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+
         th {
             text-align: right;
             color: var(--text-muted);
-            padding: 7px 5px;
+            padding: 6px 4px;
             border-bottom: 1px solid var(--border);
             font-size: 0.75rem;
         }
-        td { padding: 9px 5px; border-bottom: 1px solid rgba(38, 49, 71, 0.6); }
+
+        td {
+            padding: 9px 4px;
+            border-bottom: 1px solid rgba(38, 49, 71, 0.6);
+        }
+
         .rank-badge {
             display: inline-block;
-            width: 23px;
-            height: 23px;
-            line-height: 23px;
+            width: 22px;
+            height: 22px;
+            line-height: 22px;
             text-align: center;
             border-radius: 6px;
             font-weight: bold;
             font-size: 0.78rem;
             background: #263147;
         }
+
         .rank-1 { background: #f59e0b; color: #000; }
         .rank-2 { background: #cbd5e1; color: #000; }
         .rank-3 { background: #b45309; color: #fff; }
-        .total-pts { font-weight: bold; color: var(--primary); font-size: 0.95rem; }
+
+        .total-pts {
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
         .delete-btn {
             background: none;
             border: none;
             color: var(--danger);
-            font-size: 0.95rem;
+            font-size: 1rem;
             cursor: pointer;
             padding: 2px 6px;
         }
+
         .empty-state {
             text-align: center;
             color: var(--text-muted);
-            padding: 20px 0;
+            padding: 18px 0;
             font-size: 0.85rem;
         }
     </style>
 </head>
 <body>
+
     <div class="header">
         <h1>🏆 حاسبة نقاط السكرمات</h1>
-        <p id="welcomeText">احسب النقاط وصمم جدول الترتيب بضغطة زر</p>
     </div>
+
     <div class="card">
-        <div class="title-input-row">
-            <label>عنوان البطولة أو السكرم (يظهر في الصورة)</label>
-            <input type="text" id="tournamentTitle" value="نتائج السكرم اليومي" oninput="updateTitle()">
+        <div>
+            <label>عنوان البطولة / السكرم</label>
+            <input type="text" id="tournamentTitle" value="نتائج السكرم اليومي">
         </div>
+
         <div class="form-grid">
             <div>
                 <label>اسم الفريق</label>
-                <input type="text" id="teamName" placeholder="مثال: TEAM FOR">
+                <input type="text" id="teamName" placeholder="TEAM FOR">
             </div>
             <div>
                 <label>المركز</label>
-                <input type="number" id="rankInput" min="1" max="25" placeholder="1">
+                <input type="number" id="rankInput" inputmode="numeric" placeholder="1">
             </div>
             <div>
                 <label>القتلات</label>
-                <input type="number" id="killsInput" min="0" max="99" placeholder="0">
+                <input type="number" id="killsInput" inputmode="numeric" placeholder="0">
             </div>
         </div>
-        <button class="btn btn-primary" onclick="addTeam()">+ إضافة وحساب النقاط</button>
+        <button type="button" class="btn btn-primary" id="addBtn">+ إضافة وحساب النقاط</button>
     </div>
+
     <div class="card">
         <div id="captureArea">
             <div class="board-header">
                 <span class="board-title" id="displayTitle">نتائج السكرم اليومي</span>
-                <span class="board-badge">STANDINGS</span>
+                <span style="font-size:0.7rem; color:#f59e0b;">STANDINGS</span>
             </div>
             <div id="tableContainer">
-                <div class="empty-state">لا توجد فرق مضافة بعد. ابدأ بإضافة أول فريق!</div>
+                <div class="empty-state">لا توجد فرق مضافة بعد</div>
             </div>
         </div>
+
         <div class="actions-grid" id="actionButtons" style="display: none;">
-            <button class="btn btn-img" onclick="triggerAdAndAction('image')">🖼️ حفظ كصورة</button>
-            <button class="btn btn-copy" onclick="triggerAdAndAction('copy')">📋 نسخ كنص</button>
-            <button class="btn btn-clear" onclick="clearAll()">مسح الجدول بالكامل</button>
+            <button type="button" class="btn btn-img" id="imgBtn">🖼️ حفظ كصورة</button>
+            <button type="button" class="btn btn-copy" id="copyBtn">📋 نسخ كنص</button>
+            <button type="button" class="btn btn-clear" id="clearBtn">مسح الكل</button>
         </div>
     </div>
+
     <script>
-        const tg = window.Telegram.WebApp;
-        tg.ready();
-        tg.expand();
+        // تهيئة تيليجرام بأمان دون تعطيل الكود إذا فُتح في متصفح عادي
+        try {
+            if (window.Telegram && window.Telegram.WebApp) {
+                window.Telegram.WebApp.ready();
+                window.Telegram.WebApp.expand();
+            }
+        } catch (e) {}
 
-        if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
-            document.getElementById('welcomeText').innerText = `أهلاً ${tg.initDataUnsafe.user.first_name} 👋 جاهز لحساب النتائج`;
+        let teams = [];
+        try {
+            const saved = localStorage.getItem('scrims_safe_v3');
+            if (saved) teams = JSON.parse(saved);
+        } catch (e) {
+            teams = [];
         }
 
-        // إعداد إعلانات Adsgram (ضع رقم البلوك الخاص بك مكان "YOUR_BLOCK_ID" لاحقاً)
-        let AdController = null;
-        if (window.Adsgram) {
-            AdController = window.Adsgram.init({ blockId: "YOUR_BLOCK_ID" });
-        }
+        const placementPoints = { 1: 10, 2: 6, 3: 5, 4: 4, 5: 3, 6: 2, 7: 1, 8: 1 };
 
-        let teams = JSON.parse(localStorage.getItem('scrims_teams_v2')) || [];
+        // تحديث العنوان مباشرة
+        document.getElementById('tournamentTitle').addEventListener('input', function() {
+            document.getElementById('displayTitle').textContent = this.value.trim() || 'نتائج السكرم اليومي';
+        });
 
-        const placementPointsMap = {
-            1: 10, 2: 6, 3: 5, 4: 4, 5: 3, 6: 2, 7: 1, 8: 1
-        };
+        // زر الإضافة والحساب
+        document.getElementById('addBtn').addEventListener('click', function() {
+            const nameEl = document.getElementById('teamName');
+            const rankEl = document.getElementById('rankInput');
+            const killsEl = document.getElementById('killsInput');
 
-        function updateTitle() {
-            const val = document.getElementById('tournamentTitle').value.trim();
-            document.getElementById('displayTitle').innerText = val || 'نتائج السكرم اليومي';
-        }
+            const name = nameEl.value.trim();
+            const rank = parseInt(rankEl.value, 10);
+            const kills = parseInt(killsEl.value, 10) || 0;
 
-        function calculatePoints(rank, kills) {
-            const placePts = placementPointsMap[rank] || 0;
-            return { placePts, killPts: kills, total: placePts + kills };
-        }
-
-        function addTeam() {
-            const nameInput = document.getElementById('teamName');
-            const rankInput = document.getElementById('rankInput');
-            const killsInput = document.getElementById('killsInput');
-
-            const name = nameInput.value.trim();
-            const rank = parseInt(rankInput.value);
-            const kills = parseInt(killsInput.value) || 0;
-
-            if (!name || isNaN(rank) || rank < 1) {
-                alert('يرجى كتابة اسم الفريق ورقم المركز');
+            if (!name) {
+                alert('اكتب اسم الفريق أولاً');
+                return;
+            }
+            if (isNaN(rank) || rank < 1) {
+                alert('اكتب رقم المركز (1 أو أكثر)');
                 return;
             }
 
-            const pts = calculatePoints(rank, kills);
-            const existingIndex = teams.findIndex(t => t.name.toLowerCase() === name.toLowerCase());
+            const placePts = placementPoints[rank] || 0;
+            const totalPts = placePts + kills;
 
-            if (existingIndex > -1) {
-                teams[existingIndex].placePts += pts.placePts;
-                teams[existingIndex].kills += kills;
-                teams[existingIndex].total += pts.total;
+            const idx = teams.findIndex(t => t.name.toLowerCase() === name.toLowerCase());
+            if (idx > -1) {
+                teams[idx].placePts += placePts;
+                teams[idx].kills += kills;
+                teams[idx].total += totalPts;
             } else {
                 teams.push({
                     id: Date.now(),
                     name: name,
-                    placePts: pts.placePts,
+                    placePts: placePts,
                     kills: kills,
-                    total: pts.total
+                    total: totalPts
                 });
             }
 
             teams.sort((a, b) => b.total - a.total || b.kills - a.kills);
             saveAndRender();
 
-            nameInput.value = '';
-            rankInput.value = '';
-            killsInput.value = '';
-            nameInput.focus();
+            nameEl.value = '';
+            rankEl.value = '';
+            killsEl.value = '';
+        });
 
-            if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
-        }
-
-        function deleteTeam(id) {
+        function removeTeam(id) {
             teams = teams.filter(t => t.id !== id);
             saveAndRender();
         }
 
-        function clearAll() {
-            if (confirm('مسح جميع النتائج؟')) {
-                teams = [];
-                saveAndRender();
-            }
-        }
+        document.getElementById('clearBtn').addEventListener('click', function() {
+            teams = [];
+            saveAndRender();
+        });
 
         function saveAndRender() {
-            localStorage.setItem('scrims_teams_v2', JSON.stringify(teams));
+            try {
+                localStorage.setItem('scrims_safe_v3', JSON.stringify(teams));
+            } catch (e) {}
             renderTable();
         }
 
         function renderTable() {
             const container = document.getElementById('tableContainer');
-            const actionBtns = document.getElementById('actionButtons');
+            const actions = document.getElementById('actionButtons');
 
             if (teams.length === 0) {
-                container.innerHTML = '<div class="empty-state">لا توجد فرق مضافة بعد. ابدأ بإضافة أول فريق!</div>';
-                actionBtns.style.display = 'none';
+                container.innerHTML = '<div class="empty-state">لا توجد فرق مضافة بعد</div>';
+                actions.style.display = 'none';
                 return;
             }
 
-            actionBtns.style.display = 'grid';
+            actions.style.display = 'grid';
 
-            let html = `
+            let rows = '';
+            teams.forEach((t, i) => {
+                const pos = i + 1;
+                const cls = pos <= 3 ? 'rank-' + pos : '';
+                rows += `
+                    <tr>
+                        <td><span class="rank-badge ${cls}">${pos}</span></td>
+                        <td><strong>${t.name}</strong></td>
+                        <td>${t.placePts}</td>
+                        <td>${t.kills}</td>
+                        <td class="total-pts">${t.total}</td>
+                        <td class="no-export"><button type="button" class="delete-btn" onclick="removeTeam(${t.id})">✕</button></td>
+                    </tr>
+                `;
+            });
+
+            container.innerHTML = `
                 <table>
                     <thead>
                         <tr>
@@ -330,77 +368,43 @@
                             <th class="no-export"></th>
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody>${rows}</tbody>
+                </table>
             `;
-
-            teams.forEach((team, index) => {
-                const pos = index + 1;
-                const badgeClass = pos <= 3 ? `rank-${pos}` : '';
-                html += `
-                    <tr>
-                        <td><span class="rank-badge ${badgeClass}">${pos}</span></td>
-                        <td><strong>${team.name}</strong></td>
-                        <td>${team.placePts}</td>
-                        <td>${team.kills}</td>
-                        <td class="total-pts">${team.total}</td>
-                        <td class="no-export"><button class="delete-btn" onclick="deleteTeam(${team.id})">✕</button></td>
-                    </tr>
-                `;
-            });
-
-            html += '</tbody></table>';
-            container.innerHTML = html;
         }
 
-        // تشغيل الإعلان أولاً ثم تنفيذ الحفظ أو النسخ
-        function triggerAdAndAction(actionType) {
-            if (AdController && "YOUR_BLOCK_ID" !== "YOUR_BLOCK_ID") {
-                AdController.show().then(() => {
-                    executeAction(actionType);
-                }).catch(() => {
-                    executeAction(actionType);
-                });
-            } else {
-                executeAction(actionType);
-            }
-        }
-
-        function executeAction(actionType) {
-            if (actionType === 'copy') {
-                copyStandings();
-            } else if (actionType === 'image') {
-                downloadImage();
-            }
-        }
-
-        function copyStandings() {
-            const title = document.getElementById('displayTitle').innerText;
+        document.getElementById('copyBtn').addEventListener('click', function() {
+            const title = document.getElementById('displayTitle').textContent;
             let text = `🏆 ${title} 🏆\n━━━━━━━━━━━━━━━\n`;
-            teams.forEach((team, index) => {
-                const medal = index === 0 ? "🥇" : index === 1 ? "🥈" : index === 2 ? "🥉" : `#${index + 1}`;
-                text += `${medal} ${team.name} ➔ ${team.total} نقطة (${team.kills} Kills)\n`;
+            teams.forEach((t, i) => {
+                const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `#${i + 1}`;
+                text += `${medal} ${t.name} ➔ ${t.total} نقطة (${t.kills} Kills)\n`;
             });
-            text += "━━━━━━━━━━━━━━━";
+            text += '━━━━━━━━━━━━━━━';
 
-            navigator.clipboard.writeText(text).then(() => {
-                alert('✅ تم نسخ الجدول كنص!');
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(() => alert('✅ تم نسخ الجدول!'));
+            } else {
+                alert(text);
+            }
+        });
+
+        document.getElementById('imgBtn').addEventListener('click', function() {
+            if (typeof html2canvas === 'undefined') {
+                alert('مكتبة الصور قيد التحميل، حاول مرة أخرى');
+                return;
+            }
+            const hideEls = document.querySelectorAll('.no-export');
+            hideEls.forEach(el => el.style.display = 'none');
+
+            html2canvas(document.getElementById('captureArea'), { backgroundColor: '#111827', scale: 2 }).then(canvas => {
+                hideEls.forEach(el => el.style.display = '');
+                const a = document.createElement('a');
+                a.download = 'standings.png';
+                a.href = canvas.toDataURL('image/png');
+                a.click();
             });
-        }
-
-        function downloadImage() {
-            // إخفاء أزرار الحذف مؤقتاً أثناء التقاط الصورة
-            const noExportEls = document.querySelectorAll('.no-export');
-            noExportEls.forEach(el => el.style.display = 'none');
-
-            const area = document.getElementById('captureArea');
-            html2canvas(area, { backgroundColor: '#0b0f19', scale: 2 }).then(canvas => {
-                noExportEls.forEach(el => el.style.display = '');
-                const link = document.createElement('a');
-                link.download = 'scrims-standings.png';
-                link.href = canvas.toDataURL('image/png');
-                link.click();
-            });
-        }
+        });
 
         renderTable();
     </script>
