@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>PUBG Scrims PRO V5</title>
+<title>PUBG Scrims PRO V6</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#090d16;color:#f1f5f9;font:15px system-ui,sans-serif;color-scheme:dark}
@@ -81,17 +81,25 @@ body main> :not(#resultsPanel){display:none!important}
 .stats div,.hero{background:#eee;color:#111}
 .scroll{overflow:visible}
 footer,small,th{color:#333}}
+
+textarea{width:100%;min-height:100px;background:#0b1321;color:inherit;border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit;resize:vertical}
+.notice{color:#aab8ce;font-size:12px;line-height:1.7;margin:8px 0}
+#imagePreview,#ocrPreview{display:block;width:100%;max-height:520px;object-fit:contain;border-radius:10px;background:#0b1321;margin:10px 0}
+#ocrRows{overflow:auto}#ocrRows table{min-width:330px}#ocrRows input{min-width:55px;padding:7px}#ocrRows input[type=text]{min-width:120px}
+progress{width:100%;accent-color:var(--accent)}
+#imageStatus,#ocrStatus,#shareStatus{color:var(--accent);min-height:20px}
+#imagePanel a{display:inline-block;color:var(--accent);padding:8px}
 </style>
 </head>
 <body>
 <main>
 <header>
-<div><small>ESPORTS / SCRIMS V5</small>
+<div><small>ESPORTS / SCRIMS V6</small>
 <h1 data-t="title"></h1><small data-t="subtitle"></small></div>
 <button id="lang">EN</button>
 </header>
 <nav class="nav"><a href="#eventPanel" data-t="events"></a><a href="#entryPanel" data-t="result"></a><a href="#resultsPanel" data-t="leaderboard"></a><a href="#analytics" data-t="analytics"></a>
-</nav>
+<a href="#ocrPanel" data-t="ocr"></a><a href="#sharePanel" data-t="shareApp"></a></nav>
 <section>
 <h2 data-t="appearance"></h2>
 <div class="grid">
@@ -132,6 +140,19 @@ footer,small,th{color:#333}}
 <button id="resetPoints" data-t="reset"></button></div>
 </details>
 </section>
+<section id="ocrPanel">
+<h2 data-t="ocr"></h2>
+<p class="notice" data-t="ocrHint"></p>
+<label><span data-t="ocrFile"></span><input id="ocrFile" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<img id="ocrPreview" hidden alt="Screenshot preview">
+<div class="grid"><label><span data-t="round"></span><input id="ocrRound" type="number" min="1" max="100" value="1"></label><label><span data-t="ocrLanguage"></span><select id="ocrLanguage"><option value="eng">English</option><option value="ara+eng">عربي + English</option></select></label></div>
+<div class="buttons"><button id="ocrRun" class="gold" data-t="ocrRun"></button></div>
+<progress id="ocrProgress" max="100" value="0" hidden></progress><p id="ocrStatus" role="status"></p>
+<label><span data-t="ocrText"></span><textarea id="ocrText" placeholder="1 Team Alpha 12"></textarea></label>
+<div class="buttons"><button id="ocrParse" data-t="ocrParse"></button><button id="ocrAdd" data-t="ocrAdd"></button></div>
+<p class="notice" data-t="ocrFormat"></p><div id="ocrRows"></div>
+<div class="buttons"><button id="ocrCommit" class="gold" data-t="ocrCommit" disabled></button></div>
+</section>
 <section id="resultsPanel">
 <div class="grid">
 <label><span data-t="filter"></span><select id="filter"></select></label>
@@ -152,6 +173,11 @@ footer,small,th{color:#333}}
 <button id="copy" data-t="copy"></button>
 <button id="csv" data-t="csv"></button>
 <button id="print" data-t="print"></button></div>
+<div id="imagePanel" hidden>
+<p class="notice" data-t="imageHint"></p>
+<img id="imagePreview" alt="Standings image">
+<div class="buttons"><button id="imageShare" class="gold" data-t="imageShare"></button><button id="imageDownload" data-t="imageDownload"></button><button id="imageOpen" data-t="imageOpen"></button></div>
+</div><p id="imageStatus" role="status"></p>
 </section>
 <section id="analytics">
 <h2 data-t="analytics"></h2><small data-t="chartHint"></small>
@@ -171,6 +197,13 @@ footer,small,th{color:#333}}
 <div class="buttons">
 <button id="backup" data-t="export"></button>
 <button id="restore" data-t="import"></button><input id="file" type="file" accept=".json,application/json" hidden></div>
+</section>
+<section id="sharePanel">
+<h2 data-t="shareApp"></h2><p class="notice" data-t="shareHint"></p>
+<div class="buttons"><button id="shareApp" class="gold" data-t="shareApp"></button><button id="copyLink" data-t="copyLink"></button></div>
+<h2 style="margin-top:18px" data-t="feedback"></h2><p class="notice" data-t="feedbackHint"></p>
+<label><span data-t="feedback"></span><textarea id="feedback" maxlength="1000"></textarea></label>
+<div class="buttons"><button id="feedbackCopy" data-t="feedbackCopy"></button><button id="feedbackShare" data-t="feedbackShare"></button></div><p id="shareStatus" role="status"></p>
 </section>
 <footer>Community tool • Not affiliated with PUBG MOBILE</footer>
 </main><script>
@@ -360,29 +393,6 @@ catch (e) {
 } };
 const cell = v => '"' + String(v).replace(/^[\s]*[=+\-@]/, "'$&").replace(/"/g, '""') + '"';
 $('csv').onclick = () => { const data = [['#', T('team'), T('matches'), T('wins'), T('placement'), T('kills'), T('kp'), T('total')], ...standings().map(x => [x.pos, x.name, x.matches, x.wins, x.p, x.kills, x.kp, x.total])].map(r => r.map(cell).join(',')).join('\r\n'); download(new Blob(['\ufeff', data], { type: 'text/csv;charset=utf-8' }), 'standings.csv'); };
-$('image').onclick = async () => { const b = $('image'); b.disabled = true; msg('loading'); try {
-    const c = await html2canvas($('board'), { scale: 2, backgroundColor: getComputedStyle($('board')).backgroundColor, onclone: d => { const area = d.getElementById('board'), sc = area.querySelector('.scroll'); area.style.width = Math.max(area.offsetWidth, sc.scrollWidth + 24) + 'px'; sc.style.overflow = 'visible'; } });
-    const blob = await new Promise((res, rej) => c.toBlob(x => x ? res(x) : rej(Error('image'))));
-    const f = new File([blob], 'standings.png', { type: 'image/png' });
-    if (navigator.canShare?.({ files: [f] })) {
-        try {
-            await navigator.share({ files: [f] });
-        }
-        catch (e) {
-            if (e.name !== 'AbortError')
-                download(blob, f.name);
-        }
-    }
-    else
-        download(blob, f.name);
-    msg('');
-}
-catch (e) {
-    msg('error');
-}
-finally {
-    b.disabled = !standings().length;
-} };
 $('backup').onclick = () => download(new Blob([JSON.stringify(state)], { type: 'application/json' }), 'scrims-backup.json');
 $('restore').onclick = () => $('file').click();
 $('file').onchange = async () => { const f = $('file').files[0]; try {
@@ -439,5 +449,185 @@ function renderAnalytics(rr) {
         chart.append(row);
     }
 }
+/* V6 features */
+Object.assign(ar, {
+    ocr:'استيراد من سكرين شوت',ocrHint:'اختر صورة نتائج فقط، واقرأ النص على جهازك. راجع كل اسم ومركز وعدد قتلات قبل الحفظ.',ocrFile:'صورة النتائج',ocrLanguage:'لغة الصورة',ocrRun:'قراءة الصورة',ocrText:'النص المستخرج (قابل للتعديل)',ocrParse:'تحويل النص إلى صفوف',ocrAdd:'إضافة صف يدوي',ocrFormat:'الصيغة المقترحة لكل سطر: المركز ثم اسم الفريق ثم القتلات. الصور ذات الأعمدة الإضافية تحتاج مراجعة يدوية.',ocrCommit:'اعتماد النتائج المراجعة',ocrReady:'راجع الصفوف قبل الاعتماد',ocrNone:'لم أتعرف على صفوف واضحة؛ أضفها يدوياً أو عدّل النص.',ocrFailed:'تعذرت قراءة الصورة. تحقق من الاتصال أو أدخل النتائج يدوياً.',ocrReplace:'سيتم استبدال النتائج المتعارضة بالأسماء أو المراكز في هذا الروم. متابعة؟',ocrSaved:'تم اعتماد النتائج',ocrReview:'تحقق من الأسماء والأرقام والتكرار في الصفوف.',imageHint:'اضغط مشاركة أو تنزيل. إذا منع تليجرام التنزيل، جرّب فتح الصورة أو افتح التطبيق بالمتصفح.',imageShare:'مشاركة الصورة',imageDownload:'تنزيل PNG',imageOpen:'فتح الصورة',imageReady:'الصورة جاهزة. اختر طريقة حفظها.',imageFailed:'تعذر إنشاء أو فتح الصورة',imageDownloadNote:'تم طلب التنزيل؛ تحقق من ملفات جهازك.',imageUnsupported:'المشاركة المباشرة غير مدعومة؛ جرّب التنزيل أو فتح الصورة.',shareApp:'مشاركة التطبيق',shareHint:'شارك الرابط مع منظمي البطولات أو في الكروبات التي تسمح بالنشر.',copyLink:'نسخ الرابط',feedback:'اقتراح أو ملاحظة',feedbackHint:'اكتب اقتراحك ثم انسخه أو شاركه مع مدير التطبيق بنفسك. لا يتم إرساله تلقائياً.',feedbackCopy:'نسخ الملاحظة',feedbackShare:'مشاركة الملاحظة',shared:'تم طلب المشاركة',shareFailed:'المشاركة غير متاحة، جرّب النسخ.'
+});
+Object.assign(en, {
+    ocr:'Import screenshot',ocrHint:'Choose a results screenshot only. Text recognition runs on your device. Review every team, placement and kill count before saving.',ocrFile:'Results screenshot',ocrLanguage:'Screenshot language',ocrRun:'Read screenshot',ocrText:'Recognized text (editable)',ocrParse:'Convert text to rows',ocrAdd:'Add manual row',ocrFormat:'Suggested line format: rank, team name, kills. Images with extra columns require manual review.',ocrCommit:'Approve reviewed results',ocrReady:'Review rows before approving',ocrNone:'No clear rows found. Edit the text or add rows manually.',ocrFailed:'Could not read screenshot. Check connection or enter results manually.',ocrReplace:'Existing results with matching teams or placements in this match will be replaced. Continue?',ocrSaved:'Results approved',ocrReview:'Check names, numbers and duplicate rows.',imageHint:'Share or download the PNG. If Telegram blocks downloads, try opening the image or the app in your browser.',imageShare:'Share image',imageDownload:'Download PNG',imageOpen:'Open image',imageReady:'Image ready. Choose how to save it.',imageFailed:'Could not create or open image',imageDownloadNote:'Download requested. Check your device files.',imageUnsupported:'Direct sharing unavailable. Try download or open image.',shareApp:'Share app',shareHint:'Share the link with tournament organizers or in groups that allow promotion.',copyLink:'Copy link',feedback:'Suggestion or feedback',feedbackHint:'Write a suggestion and copy or share it with the app manager yourself. Nothing is sent automatically.',feedbackCopy:'Copy feedback',feedbackShare:'Share feedback',shared:'Share requested',shareFailed:'Sharing unavailable. Try copying.'
+});
+// Draw a real PNG without a screenshot library or clipped HTML tables.
+let exportBlob = null, exportUrl = null;
+const status = (id,k) => $(id).textContent = T(k) || k;
+function fitText(ctx, text, width) {
+    text = String(text);
+    if (ctx.measureText(text).width <= width) return text;
+    const chars = Array.from(text);
+    while (chars.length && ctx.measureText(chars.join('')+'…').width > width) chars.pop();
+    return chars.join('')+'…';
+}
+async function standingsCanvas(list, title, logos, accent, language) {
+    const dict = language === 'ar' ? ar : en;
+    const rtl = language === 'ar';
+    const c = document.createElement('canvas');
+    c.width = 1200;
+    c.height = 250 + 56 * list.length;
+    const ctx = c.getContext('2d');
+    if (!ctx) throw Error('canvas');
+    ctx.fillStyle='#101827';ctx.fillRect(0,0,c.width,c.height);
+    ctx.fillStyle=accent;ctx.fillRect(0,0,c.width,9);
+    ctx.textAlign=rtl?'right':'left';ctx.direction=rtl?'rtl':'ltr';
+    ctx.fillStyle='#f8fafc';ctx.font='bold 38px system-ui, sans-serif';
+    ctx.fillText(fitText(ctx,title,1110),rtl?1155:45,72);
+    ctx.fillStyle=accent;ctx.font='bold 23px system-ui, sans-serif';
+    ctx.fillText('PUBG SCRIMS PRO • V6',rtl?1155:45,112);
+    const widths=[70,310,115,105,140,110,140,110];
+    let offset=50;const centers=widths.map(w=>{const x=offset+w/2;offset+=w;return rtl?1200-x:x;});
+    const headers=['#',dict.team,dict.matches,dict.wins,dict.placement,dict.kills,dict.kp,dict.total];
+    ctx.textAlign='center';ctx.font='bold 19px system-ui, sans-serif';ctx.fillStyle='#aab8ce';
+    headers.forEach((v,i)=>ctx.fillText(fitText(ctx,v,widths[i]-12),centers[i],161));
+    for(let i=0;i<list.length;i++){
+        const r=list[i],y=181+i*56;
+        ctx.fillStyle=i%2?'#19263a':'#152134';ctx.fillRect(30,y,1140,52);
+        ctx.font='bold 23px system-ui, sans-serif';
+        const values=[r.pos,r.name,r.matches,r.wins,r.p,r.kills,r.kp,r.total];
+        values.forEach((v,j)=>{
+            ctx.fillStyle=j===7||j===0?accent:'#f1f5f9';
+            ctx.fillText(fitText(ctx,v,widths[j]-(j===1&&logos[r.k]?62:12)),centers[j]+(j===1&&logos[r.k]?(rtl?-20:20):0),y+34);
+        });
+        if(logos[r.k]){
+            try{const im=new Image();im.src=logos[r.k];await im.decode();ctx.drawImage(im,centers[1]+(rtl?118:-150),y+9,34,34);}catch(e){}
+        }
+    }
+    ctx.fillStyle='#aab8ce';ctx.font='18px system-ui, sans-serif';ctx.fillText('PUBG SCRIMS PRO',600,c.height-22);
+    return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('png')),'image/png'));
+}
+$('image').onclick=async()=>{
+    const button=$('image'),list=standings();if(!list.length)return;
+    button.disabled=true;status('imageStatus','loading');
+    try{
+        const accent=getComputedStyle(document.body).getPropertyValue('--accent').trim()||'#ffc34b';
+        const blob=await standingsCanvas(list,$('boardTitle').textContent,{...current().logos},accent,state.lang);
+        if(exportUrl)URL.revokeObjectURL(exportUrl);
+        exportBlob=blob;exportUrl=URL.createObjectURL(blob);
+        $('imagePreview').src=exportUrl;$('imagePanel').hidden=false;
+        status('imageStatus','imageReady');
+        $('imagePanel').scrollIntoView({behavior:'smooth',block:'nearest'});
+    }catch(e){status('imageStatus','imageFailed');}
+    finally{button.disabled=!standings().length;}
+};
+$('imageDownload').onclick=()=>{if(exportBlob){download(exportBlob,'pubg-standings.png');status('imageStatus','imageDownloadNote');}};
+$('imageOpen').onclick=()=>{if(exportUrl){const a=el('a');a.href=exportUrl;a.target='_blank';a.rel='noopener noreferrer';document.body.append(a);a.click();a.remove();}};
+$('imageShare').onclick=async()=>{
+    if(!exportBlob)return;
+    try{
+        const file=new File([exportBlob],'pubg-standings.png',{type:'image/png'});
+        if(!navigator.canShare?.({files:[file]}))return status('imageStatus','imageUnsupported');
+        await navigator.share({files:[file]});status('imageStatus','shared');
+    }catch(e){if(e.name!=='AbortError')status('imageStatus','imageUnsupported');}
+};
+// Load OCR only when requested, keeping normal scoring fast.
+let ocrLoader=null, ocrUrl=null, ocrBusy=false;
+function loadOCR(){
+    if(window.Tesseract)return Promise.resolve();
+    if(!ocrLoader)ocrLoader=new Promise((resolve,reject)=>{
+        const script=document.createElement('script');
+        script.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+        script.onload=resolve;script.onerror=()=>{ocrLoader=null;script.remove();reject(Error('OCR'));};
+        document.head.append(script);
+    });
+    return ocrLoader;
+}
+$('ocrFile').onchange=()=>{
+    if(ocrUrl)URL.revokeObjectURL(ocrUrl);
+    const f=$('ocrFile').files[0];ocrUrl=null;$('ocrPreview').hidden=true;
+    if(f&&/^image\/(png|jpeg|webp)$/.test(f.type)&&f.size<=12000000){
+        ocrUrl=URL.createObjectURL(f);$('ocrPreview').src=ocrUrl;$('ocrPreview').hidden=false;
+    }else if(f)status('ocrStatus','bad');
+};
+function digits(s){return s.replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)-(c<='٩'?1632:1776)));}
+function parseOCR(text){
+    const result=[];
+    for(const line of digits(text).split(/\r?\n/)){
+        const m=line.trim().match(/^#?\s*(\d{1,2})[.)\s|:-]+(.+?)[\s|:]+(\d{1,2})\s*$/u);
+        if(!m)continue;
+        const rank=+m[1],name=m[2].trim(),kills=+m[3];
+        if(valid(rank,1,25)&&valid(kills,0,99)&&name&&name.length<=45)result.push({rank,name,kills});
+    }
+    return result.slice(0,25);
+}
+let ocrTable=null;
+function appendOCRRow(row={name:'',rank:'',kills:''}){
+    if(!ocrTable){
+        ocrTable=el('table');const head=ocrTable.createTHead().insertRow();
+        ['rank','team','kills','remove'].forEach(k=>head.append(el('th',T(k))));
+        ocrTable.createTBody();$('ocrRows').replaceChildren(ocrTable);
+    }
+    if(ocrTable.tBodies[0].rows.length>=25)return;
+    const tr=ocrTable.tBodies[0].insertRow();
+    for(const k of ['rank','name','kills']){
+        const field=el('input');field.dataset.field=k;field.type=k==='name'?'text':'number';
+        field.value=row[k];field.setAttribute('aria-label',T(k==='name'?'team':k));
+        if(k==='name')field.maxLength=45;else{field.min=k==='rank'?1:0;field.max=k==='rank'?25:99;}
+        tr.insertCell().append(field);
+    }
+    const b=el('button','×','red');b.setAttribute('aria-label',T('remove'));b.onclick=()=>{tr.remove();$('ocrCommit').disabled=!ocrTable.tBodies[0].rows.length;};tr.insertCell().append(b);
+    $('ocrCommit').disabled=false;
+}
+function parseToTable(){
+    const list=parseOCR($('ocrText').value);
+    ocrTable=null;$('ocrRows').replaceChildren();$('ocrCommit').disabled=true;
+    list.forEach(appendOCRRow);status('ocrStatus',list.length?'ocrReady':'ocrNone');
+}
+$('ocrParse').onclick=parseToTable;
+$('ocrAdd').onclick=()=>appendOCRRow();
+$('ocrRun').onclick=async()=>{
+    const file=$('ocrFile').files[0];
+    if(!file||!ocrUrl||ocrBusy)return status('ocrStatus','bad');
+    ocrBusy=true;$('ocrRun').disabled=true;$('ocrFile').disabled=true;$('ocrProgress').hidden=false;$('ocrProgress').value=0;
+    let worker;
+    try{
+        status('ocrStatus',state.lang==='ar'?'جاري قراءة الصورة…':'Reading screenshot…');await loadOCR();
+        worker=await Tesseract.createWorker($('ocrLanguage').value.split('+'),1,{logger:m=>{if(m.status==='recognizing text')$('ocrProgress').value=Math.round(m.progress*100);}});
+        const result=await worker.recognize(file);$('ocrText').value=result.data.text;parseToTable();
+    }catch(e){status('ocrStatus','ocrFailed');}
+    finally{if(worker)try{await worker.terminate();}catch(e){}ocrBusy=false;$('ocrRun').disabled=false;$('ocrFile').disabled=false;$('ocrProgress').hidden=true;}
+};
+$('ocrCommit').onclick=()=>{
+    const round=+$('ocrRound').value,e=current(),seen=new Set(),ranks=new Set(),list=[];
+    if(!valid(round,1,100)||!ocrTable)return status('ocrStatus','ocrReview');
+    for(const tr of ocrTable.tBodies[0].rows){
+        const v=k=>tr.querySelector('[data-field="'+k+'"]').value.trim();
+        const name=v('name'),rank=+v('rank'),kills=+v('kills');
+        if(!name||!v('kills')||!valid(rank,1,25)||!valid(kills,0,99)||seen.has(key(name))||ranks.has(rank))return status('ocrStatus','ocrReview');
+        seen.add(key(name));ranks.add(rank);list.push({id:uid(),name,rank,kills,round});
+    }
+    if(!list.length)return status('ocrStatus','ocrReview');
+    const conflicts=e.results.filter(r=>r.round===round&&(seen.has(key(r.name))||ranks.has(r.rank)));
+    if(conflicts.length&&!confirm(T('ocrReplace')))return;
+    remember();e.results=e.results.filter(r=>!conflicts.includes(r));e.results.push(...list);
+    if(save())status('ocrStatus','ocrSaved');else status('ocrStatus','storage');
+    resetForm();renderBoard();ocrTable=null;$('ocrRows').replaceChildren();$('ocrCommit').disabled=true;
+};
+// User-initiated sharing; no automatic posting or collection of feedback.
+const APP_LINK='https://t.me/Abbas192983rBot/pubg_scrims';
+async function copyText(text){try{await navigator.clipboard.writeText(text);status('shareStatus','copied');}catch(e){prompt(T('copy'),text);}}
+$('copyLink').onclick=()=>copyText(APP_LINK);
+$('shareApp').onclick=async()=>{
+    const text=state.lang==='ar'?'حاسبة نقاط السكرمات والبطولات':'Scrims tournament scoring calculator';
+    try{
+        const url='https://t.me/share/url?url='+encodeURIComponent(APP_LINK)+'&text='+encodeURIComponent(text);
+        if(tg?.initData&&tg.openTelegramLink)tg.openTelegramLink(url);
+        else if(navigator.share)await navigator.share({text,url:APP_LINK});
+        else window.open(url,'_blank','noopener,noreferrer');
+    }catch(e){if(e.name!=='AbortError')status('shareStatus','shareFailed');}
+};
+$('feedbackCopy').onclick=()=>{const text=$('feedback').value.trim();if(text)copyText(text);};
+$('feedbackShare').onclick=async()=>{
+    const text=$('feedback').value.trim();if(!text)return;
+    try{if(navigator.share)await navigator.share({title:'Scrims PRO feedback',text});else await copyText(text);}
+    catch(e){if(e.name!=='AbortError')status('shareStatus','shareFailed');}
+};
+
 render();
 </script></body></html>
